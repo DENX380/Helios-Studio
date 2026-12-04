@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HELIOS // Atomic AI Studio</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="theme-helios">
+
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">
+          <div class="brand-orb">⚛</div>
+          <div>
+            <div id="brand-title" class="brand-title font-code">HELIOS</div>
+            <div class="brand-sub">AI-студия и лаборатория</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="nav-section">
+          <div class="nav-section-title">Агент и проект</div>
+          <button id="nav-cockpit" class="nav-item active" onclick="App.navigate('cockpit')">
+            <span class="nav-item-left"><span class="nav-icon">⚛</span><span>Главный кокпит</span></span>
+            <span id="nav-active-procs" class="nav-badge font-code">0</span>
+          </button>
+          <button id="nav-files" class="nav-item" onclick="App.navigate('files')">
+            <span class="nav-item-left"><span class="nav-icon">📁</span><span>Файлы и Diff</span></span>
+            <span id="nav-cp-count" class="nav-badge font-code">0</span>
+          </button>
+          <button id="nav-artifacts" class="nav-item" onclick="App.navigate('artifacts')">
+            <span class="nav-item-left"><span class="nav-icon">📄</span><span>Артефакты</span></span>
+            <span id="nav-art-count" class="nav-badge font-code">0</span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Лаборатория моделей</div>
+          <button id="nav-lab-advisor" class="nav-item" onclick="App.navigate('lab-advisor')">
+            <span class="nav-item-left"><span class="nav-icon">🎯</span><span>Подбор под ПК</span></span>
+            <span class="nav-badge font-code">TEST</span>
+          </button>
+          <button id="nav-lab-overview" class="nav-item" onclick="App.navigate('lab-overview')">
+            <span class="nav-item-left"><span class="nav-icon">🖥</span><span>Обзор и GPU</span></span>
+            <span id="nav-lab-status" class="nav-badge font-code">...</span>
+          </button>
+          <button id="nav-lab-qlora" class="nav-item" onclick="App.navigate('lab-qlora')">
+            <span class="nav-item-left"><span class="nav-icon">🔥</span><span>Обучение QLoRA</span></span>
+          </button>
+          <button id="nav-lab-datasets" class="nav-item" onclick="App.navigate('lab-datasets')">
+            <span class="nav-item-left"><span class="nav-icon">🧬</span><span>Студия датасетов</span></span>
+            <span id="nav-ds-badge" class="nav-badge font-code">0</span>
+          </button>
+          <button id="nav-lab-mixer" class="nav-item" onclick="App.navigate('lab-mixer')">
+            <span class="nav-item-left"><span class="nav-icon">⚗</span><span>Микшер весов</span></span>
+          </button>
+          <button id="nav-lab-optimizer" class="nav-item" onclick="App.navigate('lab-optimizer')">
+            <span class="nav-item-left"><span class="nav-icon">🧠</span><span>Авто-оптимизатор</span></span>
+            <span id="nav-opt-status" class="nav-badge font-code">AI</span>
+          </button>
+          <button id="nav-lab-unlearn" class="nav-item" onclick="App.navigate('lab-unlearn')">
+            <span class="nav-item-left"><span class="nav-icon">🧹</span><span>Забывание знаний</span></span>
+            <span class="nav-badge font-code">RMU</span>
+          </button>
+          <button id="nav-lab-eval" class="nav-item" onclick="App.navigate('lab-eval')">
+            <span class="nav-item-left"><span class="nav-icon">📊</span><span>Матрица бенчмарков</span></span>
+            <span class="nav-badge font-code">EVAL</span>
+          </button>
+          <button id="nav-lab-arena" class="nav-item" onclick="App.navigate('lab-arena')">
+            <span class="nav-item-left"><span class="nav-icon">⚡</span><span>Арена и агенты</span></span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Большие модели</div>
+          <button id="nav-big-launcher" class="nav-item" onclick="App.navigate('big-launcher')">
+            <span class="nav-item-left"><span class="nav-icon">🚀</span><span>Запуск и ускорение</span></span>
+            <span id="nav-big-status" class="nav-badge font-code">OFF</span>
+          </button>
+          <button id="nav-big-quant" class="nav-item" onclick="App.navigate('big-quant')">
+            <span class="nav-item-left"><span class="nav-icon">🗜</span><span>Квантизация GGUF</span></span>
+          </button>
+          <button id="nav-big-cluster" class="nav-item" onclick="App.navigate('big-cluster')">
+            <span class="nav-item-left"><span class="nav-icon">🌐</span><span>Кластер и Disk-Offload</span></span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Интеграции и сервисы</div>
+          <button id="nav-media-hub" class="nav-item" onclick="App.navigate('media-hub')">
+            <span class="nav-item-left"><span class="nav-icon">🎨</span><span>Медиа-студия ИИ</span></span>
+            <span id="nav-media-badge" class="nav-badge font-code">FREE</span>
+          </button>
+          <button id="nav-docker" class="nav-item" onclick="App.navigate('docker')">
+            <span class="nav-item-left"><span class="nav-icon">🐳</span><span>Docker и контейнеры</span></span>
+            <span id="nav-docker-badge" class="nav-badge font-code">OFF</span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Настройки</div>
+          <button id="nav-settings-access" class="nav-item" onclick="App.navigate('settings-access')">
+            <span class="nav-item-left"><span class="nav-icon">🔐</span><span>Права доступа к ПК</span></span>
+            <span id="nav-access-badge" class="nav-badge font-code">ПК</span>
+          </button>
+          <button id="nav-settings-api" class="nav-item" onclick="App.navigate('settings-api')">
+            <span class="nav-item-left"><span class="nav-icon">🔌</span><span>Модели и API</span></span>
+          </button>
+          <button id="nav-settings-ext" class="nav-item" onclick="App.navigate('settings-ext')">
+            <span class="nav-item-left"><span class="nav-icon">🧩</span><span>Skills, Rules и MCP</span></span>
+          </button>
+          <button id="nav-settings-audit" class="nav-item" onclick="App.navigate('settings-audit')">
+            <span class="nav-item-left"><span class="nav-icon">🛡</span><span>Журнал аудита</span></span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <div class="row-between" style="padding: 0 10px 4px;">
+            <span class="nav-section-title" style="padding:0;">История чатов</span>
+            <button class="btn btn-sm" style="padding:2px 7px;" onclick="App.newSession()">+ Новый</button>
+          </div>
+          <div id="sidebar-sessions" style="display:flex; flex-direction:column; gap:2px;"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="nav-section-title" style="padding:0 2px;">Оформление сети</div>
+        <div class="theme-switcher">
+          <button id="th-helios" class="theme-btn active" onclick="App.setTheme('helios')">Космос</button>
+          <button id="th-singularity" class="theme-btn" onclick="App.setTheme('singularity')">Реактор</button>
+          <button id="th-aura" class="theme-btn" onclick="App.setTheme('aura')">Кристалл</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-title-block">
+          <div id="topbar-title" class="topbar-page-title">Главный кокпит</div>
+          <div id="topbar-sub" class="topbar-page-sub">Интерактивная 3D-нейронная сеть весов модели, статусы слоёв и диалог с ИИ-агентом</div>
+        </div>
+
+        <div class="topbar-controls">
+          <button class="control-group" style="cursor:pointer; color:var(--text-main);" onclick="App.pickWorkspace()" title="Сменить рабочую папку проекта">
+            <span class="control-label">Проект:</span>
+            <span id="ws-label" class="font-code" style="font-size:12px; font-weight:600;">проект</span>
+          </button>
+
+          <div class="control-group">
+            <span class="control-label">Модель:</span>
+            <select id="provider-select" class="select-ctrl font-code" style="padding:3px 7px; border:none; background:transparent;" onchange="App.onProviderChange()">
+              <option value="ollama">Ollama</option>
+              <option value="llama_engine">Big Engine</option>
+              <option value="gemini">Gemini</option>
+              <option value="openai">OpenAI</option>
+              <option value="openrouter">OpenRouter</option>
+              <option value="anthropic">Anthropic</option>
+            </select>
+            <select id="model-select" class="select-ctrl font-code" style="padding:3px 7px; max-width:190px;" onchange="App.onModelChange()"></select>
+          </div>
+
+          <button id="top-access-pill" class="chip font-code" style="cursor:pointer;" onclick="AccessUI.openForActiveModel()" title="Настроить права доступа активной модели к ПК">
+            🛠 Права: Проект
+          </button>
+
+          <button id="top-gpu-pill" class="chip font-code" style="cursor:pointer;" onclick="App.navigate('lab-overview')" title="Открыть мониторинг GPU и локальных моделей">
+            GPU: проверка...
+          </button>
+        </div>
+      </header>
+
+      <main class="content-stage">
+
+        <section id="page-cockpit" class="page-view active">
+          <div class="cockpit-split">
+
+            <div class="atom-column">
+              <div class="surface atom-viewport-card">
+                <div class="atom-header">
+                  <div style="display:flex; flex-direction:column; gap:3px; min-width:0;">
+                    <div class="row" style="gap:8px;">
+                      <span id="atom-core-badge" class="chip font-code">● Ожидание</span>
+                      <span id="atom-tps-badge" class="muted font-code" style="font-size:11px;">0 ток/с</span>
+                      <span id="atom-ctx-badge" class="muted font-code" style="font-size:11px;">Контекст 8%</span>
+                    </div>
+                    <span id="neural-arch-meta" class="font-code" style="font-size:11.5px; color:var(--text-main); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Загрузка топологии весов...</span>
+                  </div>
+                  <div class="row" style="flex-shrink:0;">
+                    <button class="btn btn-sm" onclick="App.resetNeuralCamera()" title="Сбросить угол 3D-камеры и включить плавное вращение">3D Сброс</button>
+                    <button class="btn btn-sm" onclick="App.loadModelTopology(true)" title="Обновить карту весов и статус GPU/RAM">↻ Веса</button>
+                    <button class="btn btn-sm" id="btn-pause-atom" onclick="App.toggleAtomPause()" title="Пауза / продолжить анимацию нейросети">Пауза</button>
+                    <button class="btn btn-sm" onclick="App.clearCompletedProcesses()">Очистить</button>
+                  </div>
+                </div>
+
+                <div class="atom-canvas-wrap">
+                  <canvas id="atom-canvas"></canvas>
+
+                  <div id="inspector-drawer" class="surface inspector-drawer hidden">
+                    <div class="panel-head">
+                      <div class="row" style="min-width:0;">
+                        <strong id="insp-title" style="font-size:13px;">Процесс</strong>
+                        <span id="insp-status" class="chip font-code">RUNNING</span>
+                      </div>
+                      <div class="row">
+                        <button id="insp-rollback-btn" class="btn btn-sm btn-danger hidden" onclick="App.rollbackInspected()">↩ Откатить правку</button>
+                        <button class="btn btn-sm" onclick="App.closeInspector()">✕ Скрыть</button>
+                      </div>
+                    </div>
+                    <div class="panel-body">
+                      <div class="stat-grid font-code">
+                        <div class="stat-tile"><div class="stat-label">СЛОЙ / ОРБИТА</div><div id="insp-orbit" class="stat-val">—</div></div>
+                        <div class="stat-tile"><div class="stat-label">ПАМЯТЬ / ПРОГРЕСС</div><div id="insp-progress" class="stat-val">0%</div></div>
+                        <div class="stat-tile"><div class="stat-label">КВАНТ / ТОКЕНЫ</div><div id="insp-tokens" class="stat-val">0.0k</div></div>
+                      </div>
+                      <div id="insp-desc" class="muted" style="font-size:12px;"></div>
+                      <div id="insp-code-label" class="font-code muted" style="font-size:11px;">ВЫВОД ПРОЦЕССА</div>
+                      <div id="insp-code" class="code-viewer font-code"></div>
+                    </div>
+                  </div>
+
+                  <div id="permission-gate" class="permission-gate hidden">
+                    <div class="row-between" style="margin-bottom:6px;">
+                      <strong style="color:#F59E0B; font-size:12.5px;">⚠ Требуется подтверждение команды</strong>
+                      <span id="perm-title" class="font-code" style="color:#FBBF24; font-size:11px;">SHELL</span>
+                    </div>
+                    <pre id="perm-desc" class="code-viewer font-code" style="min-height:44px; max-height:100px; margin-bottom:10px; white-space:pre-wrap;"></pre>
+                    <div class="row">
+                      <button class="btn btn-amber" style="flex:1;" onclick="App.decidePermission(true, false)">[Enter] Разрешить</button>
+                      <button class="btn" onclick="App.decidePermission(true, true)">Разрешить в сессии</button>
+                      <button class="btn btn-danger" onclick="App.decidePermission(false, false)">[Esc] Отклонить</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="atom-legend">
+                  <div class="legend-items">
+                    <span class="legend-item"><span class="dot" style="background:#34D399;"></span>Активные веса</span>
+                    <span class="legend-item"><span class="dot" style="background:#38BDF8;"></span>GPU VRAM</span>
+                    <span class="legend-item"><span class="dot" style="background:#F59E0B;"></span>ОЗУ / MoE</span>
+                    <span class="legend-item"><span class="dot" style="background:#A78BFA;"></span>SSD / Thinking</span>
+                    <span class="legend-item"><span class="dot" style="background:#64748B;"></span>Спящие</span>
+                  </div>
+                  <span id="neural-memory-summary" class="font-code" style="font-size:10.5px;">ЛКМ — 3D вращение · Колесо — зум · Клик — веса</span>
+                </div>
+              </div>
+
+              <div class="surface processes-panel">
+                <div class="panel-head">
+                  <span class="panel-title">Процессы модели и агента</span>
+                  <span id="processes-summary" class="muted font-code" style="font-size:11px;">Нет активных задач</span>
+                </div>
+                <div id="processes-list" class="panel-body"></div>
+              </div>
+            </div>
+
+            <div class="surface chat-column">
+              <div class="chat-header">
+                <div style="min-width:0;">
+                  <div id="chat-session-title" class="panel-title" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Основная сессия</div>
+                  <div id="mode-hint" class="muted" style="font-size:11px;">Режим «Сборка»: правки с бэкапом, опасные команды с подтверждением</div>
+                </div>
+                <div class="mode-pills" title="Режим работы ИИ-агента">
+                  <button id="mode-PLAN" class="mode-pill" onclick="App.setMode('PLAN')">План</button>
+                  <button id="mode-BUILD" class="mode-pill active" onclick="App.setMode('BUILD')">Сборка</button>
+                  <button id="mode-OVERDRIVE" class="mode-pill" onclick="App.setMode('OVERDRIVE')">Авто</button>
+                </div>
+              </div>
+
+              <div id="chat-scroll" class="chat-scroll">
+                <div id="steps-container" class="steps-box hidden"></div>
+                <div id="chat-messages" style="display:flex; flex-direction:column; gap:10px;"></div>
+                <div id="chat-streaming" class="chat-msg hidden">
+                  <div class="row-between font-code muted" style="font-size:11px;">
+                    <span>⚛ Агент формирует ответ...</span>
+                    <span id="stream-tps">0 ток/с</span>
+                  </div>
+                  <div id="chat-streaming-text"></div>
+                </div>
+              </div>
+
+              <div class="chat-composer">
+                <div class="row-between wrap">
+                  <div class="row wrap" style="gap:5px;">
+                    <button class="btn btn-sm" onclick="App.navigate('files')" title="Выбрать файл проекта и прикрепить @файл">📎 @Файл</button>
+                    <button class="btn btn-sm font-code" onclick="App.quickSlash('/diff')" title="Показать последние изменения">/diff</button>
+                    <button class="btn btn-sm font-code" onclick="App.quickSlash('/undo')" title="Откатить последнюю правку">/undo</button>
+                    <button class="btn btn-sm font-code" onclick="App.quickSlash('/compact')" title="Сжать длинный диалог">/compact</button>
+                    <button class="btn btn-sm font-code" onclick="App.quickSlash('/clear')" title="Очистить текущий чат">/clear</button>
+                    <label class="row" style="font-size:11.5px; cursor:pointer; color:var(--text-secondary); margin-left:4px;" title="Отключает долгое скрытое размышление (thinking) у Qwen3 и Gemma4 для мгновенных ответов">
+                      <input id="fast-think-toggle" type="checkbox" checked onchange="App.toggleFastNoThink()" /> ⚡ Быстрый ответ
+                    </label>
+                  </div>
+                  <span class="muted" style="font-size:11px;">Enter — отправить · Shift+Enter — перенос</span>
+                </div>
+
+                <div class="row" style="align-items:flex-end;">
+                  <textarea id="prompt-input" rows="2" class="textarea-ctrl" style="flex:1; resize:none;" placeholder="Опишите задачу, упомяните @файл или введите /команду..."></textarea>
+                  <button id="send-btn" class="btn btn-primary" style="height:48px; padding:0 18px;" onclick="App.sendPrompt()">Отправить ↵</button>
+                  <button id="stop-btn" class="btn btn-danger hidden" style="height:48px; padding:0 18px;" onclick="App.cancelRun()">Остановить ■</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <section id="page-files" class="page-view">
+          <div class="split-sidebar-main">
+            <div class="surface" style="display:flex; flex-direction:column; min-height:0; overflow:hidden;">
+              <div class="panel-head">
+                <span class="panel-title">Проводник проекта</span>
+                <div class="row">
+                  <span id="git-badge" class="chip font-code">git: —</span>
+                  <button class="btn btn-sm" onclick="App.loadWorkspaceTree()">↻</button>
+                </div>
+              </div>
+              <div style="padding:10px 12px 0;">
+                <input id="file-filter-input" class="input-ctrl" style="width:100%;" placeholder="Фильтр файлов по имени..." oninput="App.filterWorkspaceTree()" />
+              </div>
+              <div id="workspace-tree" class="panel-body"></div>
+            </div>
+
+            <div class="surface" style="display:flex; flex-direction:column; min-height:0; overflow:hidden;">
+              <div class="panel-head">
+                <div class="mode-pills">
+                  <button id="ftab-preview" class="mode-pill active" onclick="App.switchFilesSubtab('preview')">Просмотр файла</button>
+                  <button id="ftab-timetravel" class="mode-pill" onclick="App.switchFilesSubtab('timetravel')">История правок (Time-Travel)</button>
+                </div>
+                <div id="file-preview-actions" class="row">
+                  <span id="preview-file-path" class="muted font-code" style="font-size:11.5px;">Выберите файл слева</span>
+                  <button id="btn-attach-previewed" class="btn btn-sm btn-primary hidden" onclick="App.attachPreviewedFile()">+ В чат (@файл)</button>
+                </div>
+              </div>
+
+              <div id="files-sub-preview" class="panel-body">
+                <pre id="file-preview-code" class="code-viewer font-code">Кликните по любому файлу в дереве слева, чтобы просмотреть его содержимое или прикрепить к запросу агента.</pre>
+              </div>
+
+              <div id="files-sub-timetravel" class="panel-body hidden">
+                <div class="muted" style="font-size:12px;">Каждое изменение файла агентом сохраняет снимок до правки. Можно откатить любую правку в один клик.</div>
+                <div id="checkpoints-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-artifacts" class="page-view">
+          <div class="split-sidebar-main">
+            <div class="surface" style="display:flex; flex-direction:column; min-height:0; overflow:hidden;">
+              <div class="panel-head">
+                <span class="panel-title">Созданные артефакты</span>
+                <span class="muted" style="font-size:11px;">Markdown и HTML</span>
+              </div>
+              <div id="artifacts-list" class="panel-body"></div>
+            </div>
+
+            <div class="surface" style="display:flex; flex-direction:column; min-height:0; overflow:hidden;">
+              <div class="panel-head">
+                <strong id="art-preview-title" class="panel-title">Предпросмотр артефакта</strong>
+                <span id="art-preview-kind" class="chip font-code hidden">—</span>
+              </div>
+              <div class="panel-body">
+                <div id="art-preview-md" class="code-viewer" style="white-space:pre-wrap; font-family:inherit;">Выберите артефакт слева или попросите агента создать отчёт, план или интерактивный HTML-виджет.</div>
+                <iframe id="art-preview-iframe" class="hidden" sandbox="allow-scripts" style="flex:1; min-height:420px; border:1px solid var(--border-soft); border-radius:11px; background:#fff;"></iframe>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-lab-advisor" class="page-view scroll-y">
+          <div class="surface" style="padding:14px; display:flex; flex-direction:column; gap:12px;">
+            <div class="row-between wrap">
+              <div>
+                <div class="section-heading">Паспорт железа этого ПК и режим автоподбора</div>
+                <div id="adv-tier-line" class="muted" style="font-size:12px; margin-top:2px;">Анализ видеокарты, процессора, ОЗУ и пропускной способности...</div>
+              </div>
+              <div class="row wrap">
+                <select id="adv-usecase" class="select-ctrl" style="width:auto;" onchange="LabUI.loadAdvisor()">
+                  <option value="coding">Сценарий: Кодинг и агент</option>
+                  <option value="general">Сценарий: Универсальный чат</option>
+                  <option value="fast">Сценарий: Макс. скорость</option>
+                  <option value="reasoning">Сценарий: Глубокая логика</option>
+                </select>
+                <select id="adv-mode" class="select-ctrl" style="width:auto;">
+                  <option value="quick">Быстрый тест (~30 сек)</option>
+                  <option value="full">Полный тест (код + JSON + русский)</option>
+                </select>
+                <button id="adv-run-btn" class="btn btn-primary" onclick="LabUI.runAdvisorBenchmark()">🚀 Запустить тест ПК</button>
+                <button id="adv-stop-btn" class="btn btn-danger hidden" onclick="LabUI.stopAdvisorBenchmark()">Остановить</button>
+              </div>
+            </div>
+
+            <div class="stat-grid font-code" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+              <div class="stat-tile">
+                <div class="stat-label">ВИДЕОКАРТА (VRAM)</div>
+                <div id="adv-hw-gpu" class="stat-val">—</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-label">ПРОЦЕССОР</div>
+                <div id="adv-hw-cpu" class="stat-val">—</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-label">ОПЕРАТИВНАЯ ПАМЯТЬ</div>
+                <div id="adv-hw-ram" class="stat-val">—</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-label">ОПТИМАЛЬНЫЙ РАЗМЕР</div>
+                <div id="adv-hw-tier" class="stat-val">—</div>
+              </div>
+            </div>
+
+            <div id="adv-progress-box" class="card hidden">
+              <div class="row-between font-code" style="font-size:12px;">
+                <span id="adv-status-msg">Выполняется тестирование...</span>
+                <span id="adv-status-pct">0%</span>
+              </div>
+              <div class="progress-track"><div id="adv-progress-bar" class="progress-fill" style="width:0%"></div></div>
+            </div>
+
+            <div id="adv-pull-box" class="card hidden">
+              <div class="row-between font-code" style="font-size:12px;">
+                <span id="adv-pull-msg">Загрузка модели...</span>
+                <div class="row">
+                  <span id="adv-pull-pct">0%</span>
+                  <button class="btn btn-sm btn-danger" onclick="LabUI.stopPullModel()">Отмена</button>
+                </div>
+              </div>
+              <div class="progress-track"><div id="adv-pull-bar" class="progress-fill" style="width:0%"></div></div>
+            </div>
+
+            <div id="adv-verdict-box" class="card hidden" style="border-color:var(--border-strong); background:var(--accent-bg);">
+              <div class="row-between wrap">
+                <strong style="font-size:13px;">🏆 Рекомендация по итогам теста ПК</strong>
+                <div id="adv-verdict-actions" class="row wrap"></div>
+              </div>
+              <div id="adv-verdict-text" style="font-size:12.5px; line-height:1.5;"></div>
+              <div id="adv-microbench-line" class="muted font-code" style="font-size:11px;"></div>
+            </div>
+          </div>
+
+          <div class="split-2" style="min-height:340px;">
+            <div class="surface" style="display:flex; flex-direction:column; overflow:hidden;">
+              <div class="panel-head">
+                <span class="panel-title">Тест установленных моделей на этом ПК</span>
+                <span id="adv-tested-count" class="chip font-code">0</span>
+              </div>
+              <div id="adv-tested-list" class="panel-body"></div>
+            </div>
+
+            <div class="surface" style="display:flex; flex-direction:column; overflow:hidden;">
+              <div class="panel-head">
+                <span class="panel-title">Оптимальные модели для скачивания под ваше железо</span>
+                <span id="adv-rec-count" class="chip font-code">0</span>
+              </div>
+              <div id="adv-rec-list" class="panel-body"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-lab-overview" class="page-view scroll-y">
+          <div class="grid-3">
+            <div class="surface" style="padding:14px; display:flex; flex-direction:column; gap:10px;">
+              <div class="row-between">
+                <span class="section-heading">Видеокарта и VRAM</span>
+                <span id="gpu-temp-badge" class="chip font-code">— °C</span>
+              </div>
+              <div id="gpu-name" style="font-weight:700; font-size:14.5px;">Проверка GPU...</div>
+              <div class="progress-track"><div id="gpu-vram-bar" class="progress-fill" style="width:0%"></div></div>
+              <div id="gpu-vram-text" class="font-code muted" style="font-size:12px;">VRAM: —</div>
+              <div id="gpu-meta" class="font-code muted" style="font-size:11px;"></div>
+            </div>
+
+            <div class="surface" style="padding:14px; display:flex; flex-direction:column; gap:8px;">
+              <span class="section-heading">ML-библиотеки окружения</span>
+              <div id="lab-libs-box" class="font-code" style="font-size:11.5px; display:flex; flex-direction:column; gap:5px;"></div>
+            </div>
+
+            <div class="surface" style="padding:14px; display:flex; flex-direction:column; gap:8px;">
+              <div class="row-between">
+                <span class="section-heading">Инфраструктура Lab</span>
+                <button class="btn btn-sm" onclick="LabUI.refreshAll()">↻ Обновить</button>
+              </div>
+              <div id="lab-infra-box" class="font-code" style="font-size:11.5px; display:flex; flex-direction:column; gap:5px;"></div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="flex:1; min-height:280px;">
+            <div class="surface" style="display:flex; flex-direction:column; overflow:hidden;">
+              <div class="panel-head">
+                <span class="panel-title">Модели в Ollama (готовы к запуску)</span>
+                <span id="lab-ollama-count" class="chip font-code">0</span>
+              </div>
+              <div id="lab-ollama-list" class="panel-body"></div>
+            </div>
+
+            <div class="surface" style="display:flex; flex-direction:column; overflow:hidden;">
+              <div class="panel-head">
+                <span class="panel-title">Кэш Hugging Face и локальные чекпоинты</span>
+                <span id="lab-hf-count" class="chip font-code">0</span>
+              </div>
+              <div id="lab-hf-list" class="panel-body"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-lab-qlora" class="page-view scroll-y">
+          <div class="split-2">
+            <div class="surface" style="padding:16px; display:flex; flex-direction:column; gap:14px; overflow-y:auto;">
+              <div class="section-heading"><span class="step-num">1</span><span>Роль агента и базовая модель</span></div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>Название модели / агента</label>
+                  <input id="q-name" class="input-ctrl" placeholder="Например: Python Architect" />
+                </div>
+                <div class="field">
+                  <label>Быстрый выбор базовой модели</label>
+                  <select id="q-base-select" class="select-ctrl font-code" onchange="document.getElementById('q-base').value=this.value"></select>
+                </div>
+                <div class="field full">
+                  <label>HF ID или локальный путь к базовой модели</label>
+                  <input id="q-base" class="input-ctrl font-code" value="Qwen/Qwen2.5-1.5B-Instruct" />
+                </div>
+                <div class="field full">
+                  <label>Системный промпт (характер и специализация)</label>
+                  <textarea id="q-prompt" rows="3" class="textarea-ctrl" placeholder="Опишите роль, формат ответов и правила поведения (минимум 10 символов)..."></textarea>
+                </div>
+              </div>
+
+              <div class="section-heading"><span class="step-num">2</span><span>Источник обучающего датасета</span></div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>Режим датасета</label>
+                  <select id="q-mode" class="select-ctrl">
+                    <option value="ai">Сгенерировать через Ollama</option>
+                    <option value="file">Только свой файл</option>
+                    <option value="mix">Свой файл + догенерация</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Модель-генератор (Ollama)</label>
+                  <select id="q-gen-model" class="select-ctrl font-code"></select>
+                </div>
+                <div class="field full">
+                  <label>Тема примеров для генерации</label>
+                  <input id="q-topic" class="input-ctrl" placeholder="Например: асинхронный Python, FastAPI и отладка" />
+                </div>
+                <div class="field full">
+                  <label>Свой файл (.jsonl / .json / .csv)</label>
+                  <div class="row">
+                    <input id="q-file" type="file" class="input-ctrl" style="flex:1;" accept=".jsonl,.json,.csv,.txt" />
+                    <button class="btn btn-sm" onclick="LabUI.previewDataset()">Проверить файл</button>
+                  </div>
+                  <div id="q-file-preview" class="muted font-code" style="font-size:11px;"></div>
+                </div>
+              </div>
+
+              <div class="section-heading"><span class="step-num">3</span><span>Параметры QLoRA и экспорт</span></div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>Примеров (AI)</label>
+                  <input id="q-examples" type="number" class="input-ctrl font-code" value="80" min="0" max="1000" />
+                </div>
+                <div class="field">
+                  <label>Эпох</label>
+                  <input id="q-epochs" type="number" class="input-ctrl font-code" value="3" min="1" max="10" />
+                </div>
+                <div class="field">
+                  <label>LoRA rank (r)</label>
+                  <select id="q-rank" class="select-ctrl font-code">
+                    <option value="8">8</option>
+                    <option value="16" selected>16</option>
+                    <option value="32">32</option>
+                    <option value="64">64</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Seq Len и GGUF-квантизация</label>
+                  <div class="row">
+                    <input id="q-seq" type="number" class="input-ctrl font-code" style="width:86px;" value="512" />
+                    <select id="q-quant" class="select-ctrl font-code" style="flex:1;">
+                      <option value="auto">auto (Q4_K_M)</option>
+                      <option value="q8_0">Q8_0</option>
+                      <option value="f16">F16</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <button class="btn btn-primary" style="flex:1;" onclick="LabUI.startTraining()">Запустить QLoRA-обучение</button>
+                <button class="btn btn-danger" onclick="LabUI.stopTraining()">Остановить</button>
+              </div>
+            </div>
+
+            <div class="surface" style="padding:16px; display:flex; flex-direction:column; gap:12px;">
+              <div class="row-between">
+                <span class="section-heading">Ход обучения (конвейер 6 шагов)</span>
+                <span id="tr-state-badge" class="chip font-code">ОЖИДАНИЕ</span>
+              </div>
+              <div id="tr-steps-strip" class="step-strip"></div>
+              <div class="progress-track"><div id="tr-progress-bar" class="progress-fill" style="width:0%"></div></div>
+              <div class="row-between font-code" style="font-size:12px;">
+                <span id="tr-status-text">Обучение не запущено.</span>
+                <span id="tr-queue-text" class="muted">Очередь: пуста</span>
+              </div>
+              <div style="height:190px; border:1px solid var(--border-soft); border-radius:11px; background:var(--code-bg); padding:8px;">
+                <canvas id="loss-canvas" style="width:100%; height:100%; display:block;"></canvas>
+              </div>
+              <div class="muted font-code" style="font-size:11px;">ПОСЛЕДНИЕ СТРОКИ ЛОГА ВОРКЕРА</div>
+              <pre id="tr-log-tail" class="code-viewer font-code">Лог воркера появится здесь во время запуска обучения...</pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-lab-mixer" class="page-view scroll-y">
+          <div class="split-2">
+            <div class="surface" style="padding:16px; display:flex; flex-direction:column; gap:14px; overflow-y:auto;">
+              <div class="section-heading"><span class="step-num">1</span><span>Базовая модель и алгоритм слияния</span></div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>Имя итоговой модели</label>
+                  <input id="m-name" class="input-ctrl" value="HybridFusion" />
+                </div>
+                <div class="field">
+                  <label>Метод слияния весов</label>
+                  <select id="m-method" class="select-ctrl font-code">
+                    <option value="ties">TIES-Merging</option>
+                    <option value="dare_ties">DARE-TIES</option>
+                    <option value="dare_linear">DARE-Linear</option>
+                    <option value="slerp">SLERP (ровно 2 адаптера)</option>
+                    <option value="task_arithmetic">Task Arithmetic (±λ)</option>
+                    <option value="linear">Linear Weighted</option>
+                    <option value="svd">SVD</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label>Базовая модель (должна совпадать с архитектурой адаптеров)</label>
+                  <input id="m-base" class="input-ctrl font-code" value="Qwen/Qwen2.5-1.5B-Instruct" />
+                </div>
+                <div class="field">
+                  <label>Density (TIES) / Drop Rate (DARE)</label>
+                  <div class="row">
+                    <input id="m-density" type="number" step="0.05" class="input-ctrl font-code" style="flex:1;" value="0.5" />
+                    <input id="m-drop" type="number" step="0.05" class="input-ctrl font-code" style="flex:1;" value="0.3" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label>SLERP t и экспорт</label>
+                  <div class="row">
+                    <input id="m-slerp" type="number" step="0.05" class="input-ctrl font-code" style="width:82px;" value="0.5" />
+                    <label class="row" style="font-size:12px; cursor:pointer;"><input id="m-ollama" type="checkbox" checked /> Регистрация в Ollama</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row-between">
+                <div class="section-heading"><span class="step-num">2</span><span>LoRA-адаптеры и коэффициенты λ</span></div>
+                <button class="btn btn-sm" onclick="LabUI.addMixerSlot()">+ Добавить адаптер</button>
+              </div>
+              <div id="mixer-slots" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+              <button class="btn btn-primary" onclick="LabUI.startMerge()">Запустить слияние весов</button>
+              <div id="mixer-status-box" class="card font-code" style="font-size:11.5px;">Статус микшера: ожидание</div>
+            </div>
+
+            <div class="surface" style="padding:16px; display:flex; flex-direction:column; gap:12px;">
+              <div class="row-between">
+                <span class="section-heading"><span class="step-num">3</span><span>Анализ интерференции и отчёты</span></span>
+                <button class="btn btn-sm" onclick="LabUI.loadMixerReports()">↻ Обновить</button>
+              </div>
+              <div class="stat-grid font-code">
+                <div class="stat-tile"><div class="stat-label">НОРМА ||ΔW||_F</div><div id="mm-norm" class="stat-val">—</div></div>
+                <div class="stat-tile"><div class="stat-label">РАЗРЕЖЕННОСТЬ</div><div id="mm-sparse" class="stat-val">—</div></div>
+                <div class="stat-tile"><div class="stat-label">КОНФЛИКТ ЗНАКОВ</div><div id="mm-conflict" class="stat-val">—</div></div>
+              </div>
+              <div style="height:185px; border:1px solid var(--border-soft); border-radius:11px; background:var(--code-bg); padding:8px;">
+                <canvas id="mixer-layer-canvas" style="width:100%; height:100%; display:block;"></canvas>
+              </div>
+              <div id="mixer-cosine-box" class="font-code muted" style="font-size:11.5px;"></div>
+              <div class="muted font-code" style="font-size:11px;">ИСТОРИЯ СЛИЯНИЙ</div>
+              <div id="mixer-reports-list" style="display:flex; flex-direction:column; gap:7px; overflow-y:auto; flex:1;"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-lab-arena" class="page-view scroll-y">
+          <div class="surface" style="padding:16px; display:flex; flex-direction:column; gap:10px;">
+            <div class="row-between">
+              <span class="section-heading">Арена сравнения моделей (бок о бок)</span>
+              <span id="arena-status" class="muted font-code" style="font-size:11.5px;"></span>
+            </div>
+            <div id="arena-models-checks" class="row wrap"></div>
+            <textarea id="arena-prompts" rows="2" class="textarea-ctrl" placeholder="Введите тестовые вопросы (каждый с новой строки)...">Объясни разницу между asyncio и threading в Python в 3 пунктах.
+Напиши краткую функцию бинарного поиска на Python.</textarea>
+            <div class="row">
+              <button class="btn btn-primary" id="arena-run-btn" onclick="LabUI.runArena()">⚡ Запустить сравнение</button>
+            </div>
+            <div id="arena-results" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+
+          <div class="split-2" style="min-height:320px;">
+            <div class="surface" style="display:flex; flex-direction:column; overflow:hidden;">
+              <div class="panel-head">
+                <span class="panel-title">Обученные QLoRA-агенты</span>
+                <button class="btn btn-sm" onclick="LabUI.loadAgents()">↻</button>
+              </div>
+              <div id="lab-agents-list" class="panel-body"></div>
+            </div>
+            <div class="surface" style="display:flex; flex-direction:column; overflow:hidden;">
+              <div class="panel-head">
+                <span class="panel-title">Отчёт об обучении</span>
+                <span id="lab-report-title" class="muted font-code" style="font-size:11px;">выберите агента</span>
+              </div>
+              <div class="panel-body">
+                <pre id="lab-report-md" class="code-viewer" style="white-space:pre-wrap; font-family:inherit;">Нажмите «Отчёт» на карточке обученного агента слева.</pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-lab-optimizer" class="page-view scroll-y">
+          <div class="surface big-hero">
+            <div class="big-hero-left">
+              <span id="opt-status-lamp" class="big-status-lamp"></span>
+              <div style="min-width:0;">
+                <div class="row wrap" style="gap:8px;">
+                  <strong id="opt-hero-title" style="font-size:14.5px;">ИИ-Дирижёр + Жёсткие алгоритмы + Реальный экзамен</strong>
+                  <span id="opt-status-badge" class="chip font-code">ГОТОВ</span>
+                  <span id="opt-exam-backend-pill" class="chip font-code hidden" style="color:#38BDF8;"></span>
+                </div>
+                <div id="opt-hero-sub" class="muted" style="font-size:12px;">Выберите модель-Дирижёра, целевую модель и опишите цель — система сама подготовит тесты, проведёт прогоны чистки и отберёт чемпиона.</div>
+                <div class="opt-stage-pills font-code">
+                  <span id="opt-stage-pill-1" class="opt-stage-pill">1. План и экзамен Дирижёра</span>
+                  <span id="opt-stage-pill-2" class="opt-stage-pill">2. База и анализ слоёв</span>
+                  <span id="opt-stage-pill-3" class="opt-stage-pill">3. Раунды чистки и отбора</span>
+                  <span id="opt-stage-pill-4" class="opt-stage-pill">4. Чемпион и сохранение</span>
+                </div>
+              </div>
+            </div>
+            <div class="row wrap">
+              <button id="opt-start-btn" class="btn btn-primary" onclick="OptimizerUI.startRun()">▶ Запустить оптимизацию</button>
+              <button id="opt-stop-btn" class="btn btn-danger hidden" onclick="OptimizerUI.stopRun()">■ Остановить</button>
+              <button class="btn" onclick="OptimizerUI.refresh()">↻ Обновить</button>
+            </div>
+          </div>
+
+          <div id="opt-progress-wrap" class="hidden" style="height:6px; border-radius:999px; background:var(--input-bg); overflow:hidden; flex-shrink:0;">
+            <div id="opt-progress-bar" style="height:100%; width:0%; background:var(--btn-grad); transition:width 0.35s ease;"></div>
+          </div>
+
+          <div id="opt-error-banner" class="big-error-strip hidden"></div>
+
+          <div class="split-2" style="flex:1; min-height:540px;">
+            <div class="surface opt-setup-pane">
+              <div class="section-heading"><span class="step-num">1</span><span>ИИ-Дирижёр (оркестратор и экзаменатор)</span></div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>Провайдер Дирижёра</label>
+                  <select id="opt-conductor-provider" class="select-ctrl font-code" onchange="OptimizerUI.onConductorProviderChange()">
+                    <option value="ollama">Ollama (локально)</option>
+                    <option value="llama_engine">Big Engine (локально)</option>
+                    <option value="gemini">Gemini (облако)</option>
+                    <option value="openai">OpenAI (облако)</option>
+                    <option value="openrouter">OpenRouter (облако)</option>
+                    <option value="anthropic">Anthropic (облако)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Модель-Дирижёр</label>
+                  <select id="opt-conductor-model" class="select-ctrl font-code"></select>
+                </div>
+              </div>
+              <div class="muted" style="font-size:11.5px; margin-top:-6px;">
+                Дирижёр не пишет сырой код правки тензоров — он создаёт реальный экзамен, анализирует ошибки и выбирает проверенные алгоритмы и параметры на каждом раунде.
+              </div>
+
+              <div class="row-between wrap">
+                <div class="section-heading"><span class="step-num">2</span><span>Целевая модель (что чистим)</span></div>
+                <div class="big-subtabs">
+                  <button id="opt-ttab-hf" class="big-subtab active" onclick="OptimizerUI.switchTargetTab('hf')">🧬 Веса HF (<span id="opt-cnt-hf">0</span>)</button>
+                  <button id="opt-ttab-ollama" class="big-subtab" onclick="OptimizerUI.switchTargetTab('ollama')">🦙 Ollama (<span id="opt-cnt-ollama">0</span>)</button>
+                  <button id="opt-ttab-gguf" class="big-subtab" onclick="OptimizerUI.switchTargetTab('gguf')">📦 GGUF (<span id="opt-cnt-gguf">0</span>)</button>
+                </div>
+              </div>
+              <div id="opt-target-cards" class="model-pick-grid" style="min-height:110px; max-height:176px; overflow-y:auto; padding-right:2px;"></div>
+              <div id="opt-selected-target-pill" class="chip font-code hidden" style="align-self:flex-start; color:#34D399; border-color:rgba(52,211,153,0.45);"></div>
+              <div id="opt-target-mode-hint" class="big-info-strip"></div>
+
+              <div class="section-heading"><span class="step-num">3</span><span>Цель оптимизации (простыми словами)</span></div>
+              <div id="opt-goal-presets" class="row wrap" style="gap:6px;"></div>
+              <textarea id="opt-goal" rows="3" class="textarea-ctrl" style="min-height:68px;" placeholder="Напр.: Хочу чтобы модель отлично кодила на Python, решала алгоритмы и быстро работала на моей видеокарте..."></textarea>
+
+              <div class="section-heading"><span class="step-num">4</span><span>Приоритет, алгоритмы и экзамен</span></div>
+              <div class="form-grid">
+                <div class="field full">
+                  <label>Приоритет оптимизации</label>
+                  <select id="opt-priority" class="select-ctrl" onchange="OptimizerUI.onPriorityChange()">
+                    <option value="quality" selected>🎯 Качество и результат (Рекомендуется — упор на рост балла экзамена)</option>
+                    <option value="balanced">⚖ Баланс: Качество + Скорость</option>
+                    <option value="speed">⚡ Максимум сжатия и скорости</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Максимум раундов</label>
+                  <input id="opt-max-rounds" type="number" min="1" max="6" value="3" class="input-ctrl font-code" />
+                </div>
+                <div class="field">
+                  <label>Задач в экзамене</label>
+                  <input id="opt-num-tasks" type="number" min="3" max="8" value="5" class="input-ctrl font-code" />
+                </div>
+                <div class="field full">
+                  <label>Способ проверки экзамена</label>
+                  <select id="opt-exam-mode" class="select-ctrl">
+                    <option value="auto">Авто (Python-задачи → реальные assert, остальное → рубрика Дирижёра)</option>
+                    <option value="python_assert">Python assert — реальный запуск кода в песочнице</option>
+                    <option value="rubric">Рубрика ИИ-Дирижёра (оценка 0–100 по критериям)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="bake-check-box">
+                <label class="bake-check-row">
+                  <input id="opt-algo-profile" type="checkbox" checked />
+                  <span><b>Работа над ошибками (Профиль и правила)</b> — ИИ-Дирижёр разбирает провалы экзамена и улучшает системную инструкцию</span>
+                </label>
+                <label class="bake-check-row">
+                  <input id="opt-algo-sampling" type="checkbox" checked />
+                  <span><b>Тюнинг сэмплинга</b> — подбор <code>temperature</code>, <code>top_p</code>, <code>min_p</code>, <code>repeat_penalty</code> с вшивкой в Ollama</span>
+                </label>
+                <label class="bake-check-row opt-hf-only">
+                  <input id="opt-algo-qlora" type="checkbox" checked />
+                  <span><b>QLoRA работа над ошибками</b> — генерация новых тренировочных задач по слабым темам (без зубрёжки) и дообучение весов</span>
+                </label>
+                <label class="bake-check-row opt-hf-only">
+                  <input id="opt-algo-svd" type="checkbox" checked />
+                  <span><b>LASER SVD-очистка</b> — мягкая фильтрация шумового хвоста верхних слоёв (без потери слоёв)</span>
+                </label>
+                <label class="bake-check-row opt-hf-only">
+                  <input id="opt-algo-prune" type="checkbox" />
+                  <span><b>ShortGPT Layer Pruning</b> — анализ и удаление «ленивых» слоёв (для сжатия и ускорения 7B+ моделей)</span>
+                </label>
+                <label class="bake-check-row opt-hf-only">
+                  <input id="opt-algo-wanda" type="checkbox" />
+                  <span><b>Wanda / Magnitude очистка</b> — обнуление слабейших весов в MLP-слоях</span>
+                </label>
+                <label class="bake-check-row opt-gguf-only hidden">
+                  <input id="opt-algo-quant" type="checkbox" />
+                  <span><b>Переквантование GGUF (llama-quantize)</b> — сжатие в Q4_K_S / IQ4_XS / Q3_K_M с проверкой экзамена</span>
+                </label>
+              </div>
+
+              <div class="row wrap" style="gap:8px;">
+                <label class="row" style="font-size:12px; cursor:pointer;">
+                  <input id="opt-auto-save" type="checkbox" /> Автосохранение чемпиона в Ollama
+                </label>
+                <input id="opt-save-name" class="input-ctrl font-code" style="flex:1; min-width:150px;" placeholder="имя-модели (опционально)" />
+              </div>
+            </div>
+
+            <div class="surface big-right-pane">
+              <div class="row-between wrap">
+                <div class="big-subtabs">
+                  <button id="opt-rtab-rounds" class="big-subtab active" onclick="OptimizerUI.switchRightTab('rounds')">🏆 Прогоны и Чемпион</button>
+                  <button id="opt-rtab-exam" class="big-subtab" onclick="OptimizerUI.switchRightTab('exam')">🧪 Экзамен</button>
+                  <button id="opt-rtab-layers" class="big-subtab" onclick="OptimizerUI.switchRightTab('layers')">🧠 Слои (ShortGPT)</button>
+                  <button id="opt-rtab-logs" class="big-subtab" onclick="OptimizerUI.switchRightTab('logs')">📜 Лог и История</button>
+                </div>
+              </div>
+
+              <div id="opt-rpanel-rounds" class="big-tab-panel active scroll-y">
+                <div class="stat-grid font-code" style="grid-template-columns:repeat(4, minmax(0, 1fr));">
+                  <div class="stat-tile"><div class="stat-label">ЭКЗАМЕН ДО→ПОСЛЕ</div><div id="opt-kpi-score" class="stat-val">—</div></div>
+                  <div class="stat-tile"><div class="stat-label">СКОРОСТЬ</div><div id="opt-kpi-tps" class="stat-val">—</div></div>
+                  <div class="stat-tile"><div class="stat-label">РАЗМЕР</div><div id="opt-kpi-size" class="stat-val">—</div></div>
+                  <div class="stat-tile"><div class="stat-label">ЧЕМПИОН</div><div id="opt-kpi-champ" class="stat-val">—</div></div>
+                </div>
+
+                <div class="card">
+                  <strong style="font-size:12px; color:var(--accent);">Стратегия ИИ-Дирижёра</strong>
+                  <div id="opt-plan-summary" class="muted" style="font-size:12px; line-height:1.45;">План ИИ-Дирижёра появится здесь сразу после запуска.</div>
+                </div>
+
+                <div id="opt-rounds-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+                <div id="opt-save-box" class="card hidden" style="border-color:rgba(56,189,248,0.45);">
+                  <strong style="font-size:12.5px;">💾 Сохранить чемпиона в постоянную модель Ollama</strong>
+                  <div class="row wrap">
+                    <input id="opt-export-name" class="input-ctrl font-code" style="flex:1; min-width:150px;" placeholder="helios-opt-python" />
+                    <select id="opt-export-quant" class="select-ctrl font-code">
+                      <option value="Q4_K_M">Q4_K_M</option>
+                      <option value="IQ4_XS">IQ4_XS</option>
+                      <option value="Q3_K_M">Q3_K_M</option>
+                    </select>
+                    <button id="opt-export-btn" class="btn btn-primary" onclick="OptimizerUI.saveChampion()">💾 Сохранить чемпиона в Ollama</button>
+                  </div>
+                </div>
+
+                <div id="opt-saved-banner" class="card hidden" style="border-color:rgba(52,211,153,0.5); background:rgba(16,185,129,0.08);">
+                  <div class="row-between wrap">
+                    <span id="opt-saved-text" style="font-size:12.5px; color:#34D399; font-weight:600;"></span>
+                    <button id="opt-saved-open-btn" class="btn btn-sm btn-success">⚛ Открыть в Кокпите</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="opt-rpanel-exam" class="big-tab-panel scroll-y">
+                <div id="opt-exam-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+              </div>
+
+              <div id="opt-rpanel-layers" class="big-tab-panel scroll-y">
+                <div id="opt-layers-chart" style="display:flex; flex-direction:column; gap:4px;"></div>
+              </div>
+
+              <div id="opt-rpanel-logs" class="big-tab-panel scroll-y">
+                <pre id="opt-logs-box" class="code-viewer font-code" style="min-height:220px; max-height:300px; white-space:pre-wrap;"></pre>
+                <div class="section-heading" style="margin-top:4px;">История прошлых оптимизаций</div>
+                <div id="opt-history-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-lab-datasets" class="page-view scroll-y">
+          <div class="big-info-strip">
+            <b>🧬 Студия датасетов:</b> собирайте чистые обучающие датасеты <code>JSONL</code> из синтетики (модель-учитель → ученик), ваших текстов/кода (Doc-to-QA) или удачных диалогов HELIOS — затем отправляйте их в 1 клик в <b>Обучение QLoRA</b> или как корпус калибровки <b>imatrix</b>.
+          </div>
+
+          <div class="split-2" style="flex:1; min-height:540px;">
+            <div class="surface opt-setup-pane">
+              <div class="row-between wrap">
+                <div class="big-subtabs">
+                  <button id="ds-ltab-list" class="big-subtab active" onclick="DatasetUI.switchLeftTab('list')">📚 Наборы</button>
+                  <button id="ds-ltab-gen" class="big-subtab" onclick="DatasetUI.switchLeftTab('gen')">🤖 ИИ-учитель</button>
+                  <button id="ds-ltab-manual" class="big-subtab" onclick="DatasetUI.switchLeftTab('manual')">✍ Импорт / Ручной</button>
+                </div>
+                <select id="ds-active-select" class="select-ctrl font-code" style="max-width:210px;" onchange="DatasetUI.selectDataset(this.value)"></select>
+              </div>
+
+              <div id="ds-lpane-list" class="big-tab-panel active">
+                <div class="card">
+                  <strong style="font-size:12.5px;">+ Создать новый датасет</strong>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label>Название</label>
+                      <input id="ds-new-name" class="input-ctrl" placeholder="Напр.: Python FastAPI Pro" />
+                    </div>
+                    <div class="field">
+                      <label>Тема / домен</label>
+                      <input id="ds-new-topic" class="input-ctrl" placeholder="Разработка на Python, тесты, отладка" />
+                    </div>
+                    <div class="field full">
+                      <label>Системная роль модели (вшивается при экспорте)</label>
+                      <input id="ds-new-sys" class="input-ctrl" placeholder="Ты — сильный Python-инженер..." />
+                    </div>
+                  </div>
+                  <button class="btn btn-primary btn-sm" onclick="DatasetUI.createDataset()">+ Создать датасет</button>
+                </div>
+
+                <div class="section-heading" style="margin-top:4px;">Мои датасеты</div>
+                <div id="ds-list-box" style="display:flex; flex-direction:column; gap:8px;"></div>
+              </div>
+
+              <div id="ds-lpane-gen" class="big-tab-panel">
+                <div class="field">
+                  <label>Быстрые пресеты стиля</label>
+                  <div id="ds-presets-row" class="row wrap" style="gap:6px;"></div>
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label>Провайдер учителя</label>
+                    <select id="ds-gen-prov" class="select-ctrl font-code" onchange="DatasetUI.populateTeacherModels()">
+                      <option value="ollama">Ollama</option>
+                      <option value="llama_engine">Big Engine</option>
+                      <option value="gemini">Gemini</option>
+                      <option value="openai">OpenAI</option>
+                      <option value="openrouter">OpenRouter</option>
+                      <option value="anthropic">Anthropic</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Модель-учитель</label>
+                    <select id="ds-gen-model" class="select-ctrl font-code"></select>
+                  </div>
+                  <div class="field">
+                    <label>Примеров сгенерировать</label>
+                    <input id="ds-gen-count" type="number" min="3" max="120" value="15" class="input-ctrl font-code" />
+                  </div>
+                  <div class="field">
+                    <label>Язык датасета</label>
+                    <select id="ds-gen-lang" class="select-ctrl">
+                      <option value="ru" selected>Русский</option>
+                      <option value="en">English</option>
+                    </select>
+                  </div>
+                  <div class="field full">
+                    <label>Тема и предметная область</label>
+                    <input id="ds-gen-topic" class="input-ctrl" placeholder="Напр.: Асинхронный Python, SQL-оптимизация, разбор ошибок" />
+                  </div>
+                  <div class="field full">
+                    <label>Требования к стилю ответов</label>
+                    <input id="ds-gen-style" class="input-ctrl" placeholder="Практический код, краткость, без воды, с проверкой краевых случаев" />
+                  </div>
+                  <div class="field full">
+                    <label>Исходный документ / код (Doc-to-QA, опционально)</label>
+                    <textarea id="ds-gen-source" rows="3" class="textarea-ctrl font-code" placeholder="Вставьте фрагмент документации, спецификации или исходного кода — учитель создаст Q&A строго по нему..."></textarea>
+                  </div>
+                </div>
+                <div class="row">
+                  <button id="ds-gen-btn" class="btn btn-primary" style="flex:1;" onclick="DatasetUI.startGenerate()">🤖 Сгенерировать примеры</button>
+                  <button id="ds-gen-stop-btn" class="btn btn-danger hidden" style="flex:1;" onclick="DatasetUI.stopGenerate()">■ Остановить</button>
+                </div>
+                <div class="progress-track"><div id="ds-gen-bar" class="progress-fill" style="width:0%"></div></div>
+                <div id="ds-gen-status" class="muted font-code" style="font-size:11.5px;">Ожидание</div>
+                <pre id="ds-gen-log" class="code-viewer font-code" style="min-height:90px; max-height:140px; white-space:pre-wrap;"></pre>
+              </div>
+
+              <div id="ds-lpane-manual" class="big-tab-panel">
+                <div class="card">
+                  <strong style="font-size:12.5px;">💬 Импорт из истории чатов HELIOS</strong>
+                  <div class="muted" style="font-size:11.5px;">Автоматически собирает удачные пары «вопрос → ответ» из ваших сессий (без ошибок и шаблонных отказов).</div>
+                  <button class="btn btn-sm btn-primary" onclick="DatasetUI.importChats()">💬 Импортировать из чатов</button>
+                </div>
+
+                <div class="card">
+                  <strong style="font-size:12.5px;">📂 Импорт файла (.jsonl / .json / .csv)</strong>
+                  <div class="row wrap">
+                    <input id="ds-import-file" type="file" accept=".jsonl,.json,.csv" class="input-ctrl" style="flex:1;" />
+                    <button class="btn btn-sm" onclick="DatasetUI.importFile()">⬆ Загрузить</button>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <strong style="font-size:12.5px;">✍ Добавить пример вручную</strong>
+                  <div class="field">
+                    <label>Вопрос / задача (instruction)</label>
+                    <textarea id="ds-man-instr" rows="2" class="textarea-ctrl" placeholder="Напишите инструкцию или вопрос..."></textarea>
+                  </div>
+                  <div class="field">
+                    <label>Эталонный ответ (response)</label>
+                    <textarea id="ds-man-resp" rows="3" class="textarea-ctrl" placeholder="Напишите идеальный ответ модели..."></textarea>
+                  </div>
+                  <button class="btn btn-sm btn-primary" onclick="DatasetUI.addManualItem()">+ Добавить пару</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="surface big-right-pane">
+              <div class="row-between wrap">
+                <strong id="ds-cur-title" style="font-size:13.5px;">Выберите или создайте датасет</strong>
+                <div class="row wrap" style="gap:6px;">
+                  <button class="btn btn-sm" onclick="DatasetUI.cleanDataset()" title="Удалить дубликаты, слишком короткие и отказные ответы">🧹 Очистить</button>
+                  <button class="btn btn-sm" onclick="DatasetUI.downloadJsonl()">⬇ JSONL</button>
+                  <button class="btn btn-sm btn-success" onclick="DatasetUI.sendToQlora()">🔥 В QLoRA</button>
+                  <button class="btn btn-sm" onclick="DatasetUI.sendToImatrix()">🗜 В imatrix</button>
+                </div>
+              </div>
+
+              <div class="stat-grid font-code" style="grid-template-columns:repeat(4, minmax(0, 1fr));">
+                <div class="stat-tile"><div class="stat-label">ПРИМЕРОВ</div><div id="ds-kpi-count" class="stat-val">0</div></div>
+                <div class="stat-tile"><div class="stat-label">КАЧЕСТВО</div><div id="ds-kpi-quality" class="stat-val">0%</div></div>
+                <div class="stat-tile"><div class="stat-label">СР. ОТВЕТ</div><div id="ds-kpi-tokens" class="stat-val">0</div></div>
+                <div class="stat-tile"><div class="stat-label">ДУБЛИ / КОР.</div><div id="ds-kpi-issues" class="stat-val">0 / 0</div></div>
+              </div>
+
+              <input class="input-ctrl" placeholder="🔍 Поиск по примерам датасета..." oninput="DatasetUI.onFilterInput(this.value)" />
+              <div id="ds-items-list" class="scroll-y" style="display:flex; flex-direction:column; gap:8px; flex:1; min-height:0;"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-lab-unlearn" class="page-view scroll-y">
+          <div class="surface big-hero">
+            <div class="big-hero-left">
+              <span id="unl-lamp" class="big-status-lamp"></span>
+              <div style="min-width:0;">
+                <div class="row wrap" style="gap:8px;">
+                  <strong id="unl-hero-title" style="font-size:14.5px;">Выборочное забывание знаний (Machine Unlearning)</strong>
+                  <span id="unl-badge" class="chip font-code">RMU / NPO</span>
+                </div>
+                <div id="unl-hero-sub" class="muted" style="font-size:12px;">Удаление устаревших API, персональных данных (PII) или узких тем из весов локальной HF-модели с контролем сохранности интеллекта.</div>
+              </div>
+            </div>
+            <div class="row wrap">
+              <button id="unl-start-btn" class="btn btn-primary" onclick="UnlearnUI.startRun()">🧹 Запустить забывание</button>
+              <button id="unl-stop-btn" class="btn btn-danger hidden" onclick="UnlearnUI.stopRun()">■ Стоп</button>
+              <button class="btn" onclick="App.navigate('lab-eval')">📊 В Матрицу</button>
+            </div>
+          </div>
+
+          <div class="progress-track"><div id="unl-bar" class="progress-fill" style="width:0%"></div></div>
+
+          <div class="split-2" style="flex:1; min-height:540px;">
+            <div class="surface opt-setup-pane">
+              <div class="row-between wrap">
+                <div class="section-heading"><span class="step-num">1</span><span>Локальная HF-модель</span></div>
+                <button class="btn btn-sm" onclick="UnlearnUI.refresh()">↻ Обновить</button>
+              </div>
+              <select id="unl-model-select" class="select-ctrl font-code"></select>
+
+              <div class="section-heading"><span class="step-num">2</span><span>Алгоритм забывания</span></div>
+              <div class="form-grid">
+                <button id="unl-m-rmu" type="button" class="access-preset-card selected" onclick="UnlearnUI.selectMethod('rmu')">
+                  <strong style="font-size:12.5px;">⚡ RMU (Сдвиг активаций)</strong>
+                  <span class="muted" style="font-size:11px; line-height:1.35;">Смещает скрытые слои на Forget Set и фиксирует их на Retain Set — лучший баланс для целых тем.</span>
+                </button>
+                <button id="unl-m-npo" type="button" class="access-preset-card" onclick="UnlearnUI.selectMethod('npo')">
+                  <strong style="font-size:12.5px;">🎯 NPO (Негативная оптимизация)</strong>
+                  <span class="muted" style="font-size:11px; line-height:1.35;">Мягко снижает вероятность точных фактов и PII без деградации речи (стабильнее Gradient Ascent).</span>
+                </button>
+              </div>
+
+              <div class="field">
+                <label>Готовые сценарии (пресеты)</label>
+                <div id="unl-presets-row" class="row wrap" style="gap:6px;"></div>
+              </div>
+
+              <div class="section-heading"><span class="step-num">3</span><span>Forget Set — что модель должна забыть</span></div>
+              <div class="field">
+                <label>Или выберите датасет из Студии датасетов</label>
+                <select id="unl-forget-ds" class="select-ctrl"></select>
+              </div>
+              <div class="field">
+                <label>Факты / фрагменты кода / данные для удаления (по одному на строку)</label>
+                <textarea id="unl-forget-text" rows="4" class="textarea-ctrl" placeholder="Введите строки, от которых нужно отучить модель..."></textarea>
+              </div>
+              <div class="field">
+                <label>Контрольные вопросы для проверки ДО → ПОСЛЕ (формат: Вопрос | ключевое_слово1, слово2)</label>
+                <textarea id="unl-probes-text" rows="3" class="textarea-ctrl font-code" placeholder="Как прочитать ввод в Python 2? | raw_input"></textarea>
+              </div>
+
+              <details class="pro-accordion">
+                <summary>🛡 Retain Set (что сохранить) и гиперпараметры (шаги, alpha, LoRA)</summary>
+                <div class="field">
+                  <label>Retain-датасет из Студии (опционально)</label>
+                  <select id="unl-retain-ds" class="select-ctrl"></select>
+                </div>
+                <div class="field">
+                  <label>Тексты Retain Set (удерживают общий интеллект, русский язык и Python 3)</label>
+                  <textarea id="unl-retain-text" rows="4" class="textarea-ctrl"></textarea>
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label>Шагов (steps)</label>
+                    <input id="unl-steps" type="number" min="4" max="120" value="20" class="input-ctrl font-code" />
+                  </div>
+                  <div class="field">
+                    <label>Вес удержания (alpha)</label>
+                    <input id="unl-alpha" type="number" step="0.2" min="0.1" max="20" value="2.0" class="input-ctrl font-code" />
+                  </div>
+                  <div id="unl-rmu-extra" class="field">
+                    <label>Сила сдвига RMU (c)</label>
+                    <input id="unl-coeff" type="number" step="0.5" min="1" max="30" value="6.5" class="input-ctrl font-code" />
+                  </div>
+                  <div id="unl-npo-extra" class="field hidden">
+                    <label>Параметр NPO (beta)</label>
+                    <input id="unl-beta" type="number" step="0.05" min="0.02" max="2.0" value="0.15" class="input-ctrl font-code" />
+                  </div>
+                  <div class="field">
+                    <label>Ранг LoRA (r)</label>
+                    <input id="unl-lora-r" type="number" min="4" max="32" value="8" class="input-ctrl font-code" />
+                  </div>
+                  <div class="field full">
+                    <label>Имя выходной папки модели (опционально)</label>
+                    <input id="unl-out-name" class="input-ctrl font-code" placeholder="qwen-clean-py3" />
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <div class="surface big-right-pane">
+              <div class="big-subtabs">
+                <button id="unl-rtab-report" class="big-subtab active" onclick="UnlearnUI.switchRightTab('report')">📊 Отчёт ДО → ПОСЛЕ</button>
+                <button id="unl-rtab-logs" class="big-subtab" onclick="UnlearnUI.switchRightTab('logs')">📜 Живой лог</button>
+                <button id="unl-rtab-history" class="big-subtab" onclick="UnlearnUI.switchRightTab('history')">💾 Очищенные модели</button>
+              </div>
+
+              <div id="unl-rpane-report" class="big-tab-panel active scroll-y">
+                <div class="stat-grid font-code" style="grid-template-columns:repeat(4, minmax(0, 1fr));">
+                  <div class="stat-tile"><div class="stat-label">ЗАБЫВАНИЕ</div><div id="unl-kpi-forget" class="stat-val">—</div></div>
+                  <div class="stat-tile"><div class="stat-label">РОСТ NLL (Δ)</div><div id="unl-kpi-nll" class="stat-val">—</div></div>
+                  <div class="stat-tile"><div class="stat-label">СОХРАННОСТЬ УМА</div><div id="unl-kpi-retain" class="stat-val">—</div></div>
+                  <div class="stat-tile"><div class="stat-label">ВРЕМЯ / УСТР.</div><div id="unl-kpi-time" class="stat-val">—</div></div>
+                </div>
+
+                <div id="unl-export-box" class="card hidden" style="border-color:rgba(56,189,248,0.45);">
+                  <strong style="font-size:12.5px;">💾 Импортировать очищенную модель в Ollama (GGUF)</strong>
+                  <div class="row wrap">
+                    <input id="unl-exp-name" class="input-ctrl font-code" style="flex:1; min-width:150px;" placeholder="my-clean-model" />
+                    <select id="unl-exp-quant" class="select-ctrl font-code">
+                      <option value="Q4_K_M">Q4_K_M</option>
+                      <option value="IQ4_XS">IQ4_XS</option>
+                      <option value="Q3_K_M">Q3_K_M</option>
+                    </select>
+                    <button id="unl-exp-btn" class="btn btn-primary" onclick="UnlearnUI.exportToOllama()">💾 В Ollama</button>
+                  </div>
+                </div>
+
+                <div id="unl-diff-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+              </div>
+
+              <div id="unl-rpane-logs" class="big-tab-panel scroll-y">
+                <pre id="unl-log-box" class="code-viewer font-code" style="flex:1; min-height:360px; white-space:pre-wrap;"></pre>
+              </div>
+
+              <div id="unl-rpane-history" class="big-tab-panel scroll-y">
+                <div id="unl-history-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-lab-eval" class="page-view scroll-y">
+          <div class="surface big-hero">
+            <div class="big-hero-left">
+              <span id="ev-lamp" class="big-status-lamp"></span>
+              <div style="min-width:0;">
+                <div class="row wrap" style="gap:8px;">
+                  <strong id="ev-hero-title" style="font-size:14.5px;">Матрица объективных бенчмарков</strong>
+                  <span id="ev-status-badge" class="chip font-code">ГОТОВ</span>
+                </div>
+                <div id="ev-hero-sub" class="muted" style="font-size:12px;">Сравните локальные модели, кванты и QLoRA-сборки на реальных автотестах Python, JSON/Tools, логике и длинном контексте.</div>
+              </div>
+            </div>
+            <div class="row wrap">
+              <button id="ev-start-btn" class="btn btn-primary" onclick="EvalUI.startRun()">🚀 Запустить матрицу</button>
+              <button id="ev-stop-btn" class="btn btn-danger hidden" onclick="EvalUI.stopRun()">■ Остановить</button>
+              <button class="btn" onclick="EvalUI.copyMarkdown()">📋 Markdown</button>
+            </div>
+          </div>
+
+          <div class="progress-track"><div id="ev-progress-bar" class="progress-fill" style="width:0%"></div></div>
+
+          <div class="split-2" style="flex:1; min-height:520px;">
+            <div class="surface opt-setup-pane">
+              <div class="row-between wrap">
+                <div class="section-heading"><span class="step-num">1</span><span>Модели для сравнения</span></div>
+                <div class="row" style="gap:5px;">
+                  <button class="btn btn-sm" onclick="EvalUI.selectTopModels(3)">Топ-3</button>
+                  <button class="btn btn-sm" onclick="EvalUI.refresh()">↻</button>
+                </div>
+              </div>
+              <div id="ev-models-list" style="display:flex; flex-direction:column; gap:6px; max-height:220px; overflow-y:auto;"></div>
+
+              <div class="section-heading"><span class="step-num">2</span><span>Наборы автотестов</span></div>
+              <div class="bake-check-box">
+                <label class="bake-check-row">
+                  <input id="ev-suite-python" type="checkbox" checked />
+                  <span><b>🐍 Python-код (assert в песочнице)</b> — 4 задачи с реальным выполнением кода</span>
+                </label>
+                <label class="bake-check-row">
+                  <input id="ev-suite-tools" type="checkbox" checked />
+                  <span><b>🔧 JSON и вызов &lt;tool&gt;</b> — строгость JSON-схемы и агентских тегов</span>
+                </label>
+                <label class="bake-check-row">
+                  <input id="ev-suite-logic" type="checkbox" checked />
+                  <span><b>🧠 Логика, SQL и русский</b> — 4 проверяемые задачи без галлюцинаций</span>
+                </label>
+                <label class="bake-check-row">
+                  <input id="ev-suite-needle" type="checkbox" checked />
+                  <span><b>🔎 Длинный контекст (Needle)</b> — поиск 3 секретных кодов в начале, середине и конце</span>
+                </label>
+              </div>
+
+              <div class="field">
+                <label>Длина документа для теста длинного контекста (Needle)</label>
+                <select id="ev-needle-ctx" class="select-ctrl font-code">
+                  <option value="1800">~1.8K токенов (быстро)</option>
+                  <option value="2500" selected>~2.5K токенов (стандарт 4K ctx)</option>
+                  <option value="5000">~5K токенов (тест 8K ctx)</option>
+                  <option value="8500">~8.5K токенов (стресс-тест 16K ctx)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="surface big-right-pane">
+              <div class="big-subtabs">
+                <button id="ev-rtab-board" class="big-subtab active" onclick="EvalUI.switchRightTab('board')">🏆 Лидерборд</button>
+                <button id="ev-rtab-details" class="big-subtab" onclick="EvalUI.switchRightTab('details')">🔍 Разбор ответов</button>
+                <button id="ev-rtab-logs" class="big-subtab" onclick="EvalUI.switchRightTab('logs')">📜 Лог и История</button>
+              </div>
+
+              <div id="ev-rpane-board" class="big-tab-panel active scroll-y">
+                <div id="ev-leaderboard-box"></div>
+              </div>
+
+              <div id="ev-rpane-details" class="big-tab-panel scroll-y">
+                <div class="row">
+                  <label class="muted" style="font-size:12px;">Модель:</label>
+                  <select id="ev-detail-model-select" class="select-ctrl font-code" style="flex:1;" onchange="EvalUI.detailModelKey=this.value; EvalUI.renderDetails();"></select>
+                </div>
+                <div id="ev-details-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+              </div>
+
+              <div id="ev-rpane-logs" class="big-tab-panel scroll-y">
+                <pre id="ev-log-box" class="code-viewer font-code" style="min-height:180px; max-height:240px; white-space:pre-wrap;"></pre>
+                <div class="section-heading" style="margin-top:6px;">История прошлых бенчмарков</div>
+                <div id="ev-history-list" style="display:flex; flex-direction:column; gap:7px;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-big-launcher" class="page-view scroll-y">
+          <div class="surface big-hero">
+            <div class="big-hero-left">
+              <span id="big-status-lamp" class="big-status-lamp"></span>
+              <div style="min-width:0;">
+                <div class="row wrap" style="gap:8px;">
+                  <strong id="big-hero-title" style="font-size:14.5px;">Движок больших моделей остановлен</strong>
+                  <span id="big-status-badge" class="chip font-code">ОСТАНОВЛЕН</span>
+                </div>
+                <div id="big-hero-sub" class="muted" style="font-size:12px;">Выберите модель и режим ниже, затем нажмите «Запустить» — Ollama освободит видеопамять автоматически.</div>
+              </div>
+            </div>
+            <div class="row wrap">
+              <button id="big-start-btn" class="btn btn-primary" onclick="BigUI.startServer()">🚀 Запустить модель</button>
+              <button id="big-stop-btn" class="btn btn-danger hidden" onclick="BigUI.stopServer()">■ Остановить</button>
+              <button class="btn" onclick="BigUI.openBakePanel()">💾 Вшить в модель</button>
+              <button id="big-use-cockpit-btn" class="btn btn-success" onclick="BigUI.connectToCockpit()" disabled>⚛ Открыть в чате</button>
+            </div>
+          </div>
+
+          <div id="big-error-banner" class="big-error-strip hidden"></div>
+
+          <div class="split-2" style="flex:1; min-height:520px;">
+            <div class="surface" style="padding:16px; display:flex; flex-direction:column; gap:14px; overflow-y:auto;">
+              <div class="row-between wrap">
+                <div class="section-heading"><span class="step-num">1</span><span>Выберите модель</span></div>
+                <div class="big-subtabs">
+                  <button id="big-src-local-tab" class="big-subtab active" onclick="BigUI.switchSourceTab('local')">💻 На ПК (<span id="big-local-count">0</span>)</button>
+                  <button id="big-src-saved-tab" class="big-subtab" onclick="BigUI.switchSourceTab('saved')">💾 Мои сборки (<span id="big-profiles-count">0</span>)</button>
+                  <button id="big-src-hf-tab" class="big-subtab" onclick="BigUI.switchSourceTab('hf')">☁ Hugging Face</button>
+                </div>
+              </div>
+
+              <div id="big-src-local-pane" style="display:flex; flex-direction:column; gap:10px;">
+                <div id="big-local-cards" class="model-pick-grid"></div>
+                <details class="pro-accordion">
+                  <summary>Указать путь к файлу .gguf вручную</summary>
+                  <div class="field">
+                    <label>Полный путь к локальному .gguf или блобу Ollama</label>
+                    <input id="big-model-path" class="input-ctrl font-code" oninput="BigUI.onManualPathChange()" placeholder="C:\path\to\model.gguf" />
+                  </div>
+                </details>
+              </div>
+
+              <div id="big-src-saved-pane" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+                <div class="big-info-strip">
+                  Здесь хранятся ваши модели с вшитыми настройками разгона. Они также появляются в верхнем меню под <b>Big Engine</b> (автозапуск) и <b>Ollama</b>.
+                </div>
+                <div id="big-profiles-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+              </div>
+
+              <div id="big-src-hf-pane" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+                <div class="big-info-strip">
+                  Скачивание идёт напрямую через встроенный HTTPS-загрузчик в папку <code>data/gguf</code> с докачкой — после загрузки модель сразу появится во вкладке «На этом ПК».
+                </div>
+                <div class="row">
+                  <input id="big-hf-repo" class="input-ctrl font-code" style="flex:1;" placeholder="unsloth/Qwen3-30B-A3B-GGUF:IQ4_XS" oninput="BigUI.updateCommandPreview()" />
+                  <button id="big-hf-dl-btn" class="btn btn-primary" onclick="BigUI.downloadCustomHf()">⬇ Скачать</button>
+                  <button id="big-hf-stop-btn" class="btn btn-danger hidden" onclick="BigUI.stopHfDownload()">Отмена</button>
+                </div>
+                <div id="big-hf-progress-box" class="card hidden">
+                  <div class="row-between font-code" style="font-size:11.5px;">
+                    <span id="big-hf-status">Подготовка загрузки...</span>
+                    <span id="big-hf-pct">0%</span>
+                  </div>
+                  <div class="progress-track"><div id="big-hf-bar" class="progress-fill" style="width:0%"></div></div>
+                </div>
+                <div id="big-hf-catalog" class="hf-catalog-grid"></div>
+              </div>
+
+              <div class="section-heading"><span class="step-num">2</span><span>Выберите режим запуска</span></div>
+              <div id="big-presets-grid" class="preset-pick-grid"></div>
+
+              <div class="section-heading"><span class="step-num">3</span><span>Основные параметры</span></div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>Ускоритель (GPU / CPU)</label>
+                  <select id="big-backend" class="select-ctrl" onchange="BigUI.updateCommandPreview()">
+                    <option value="vulkan" selected>Vulkan GPU — универсально (NVIDIA / AMD / Intel)</option>
+                    <option value="cuda">NVIDIA CUDA (макс. скорость)</option>
+                    <option value="cpu">Только процессор (CPU AVX2)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Память диалога (контекст)</label>
+                  <select id="big-ctx" class="select-ctrl" onchange="BigUI.updateCommandPreview()">
+                    <option value="2048">2K — минимум памяти</option>
+                    <option value="4096" selected>4K — стандарт (быстро)</option>
+                    <option value="8192">8K — большие файлы</option>
+                    <option value="16384">16K — длинный контекст</option>
+                    <option value="32768">32K — максимум (нужен KV Q4)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Сжатие памяти контекста (KV-кэш)</label>
+                  <select id="big-kv-preset" class="select-ctrl" onchange="BigUI.applyKvPreset()">
+                    <option value="q8_0" selected>Q8 — экономия ×2 без потерь</option>
+                    <option value="q4_0">Q4 — экономия ×4 (для 16K+)</option>
+                    <option value="f16">FP16 — без сжатия</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Распределение слоёв GPU / ОЗУ</label>
+                  <select id="big-offload-mode" class="select-ctrl" onchange="BigUI.applyOffloadSelect()">
+                    <option value="auto" selected>Автоподбор под видеокарту (--fit on)</option>
+                    <option value="full_gpu">Максимум на видеокарту (99 слоёв)</option>
+                    <option value="hybrid_24">Гибрид 50/50 (24 слоя GPU + ОЗУ)</option>
+                    <option value="hybrid_12">Лёгкий GPU (12 слоёв GPU + ОЗУ)</option>
+                  </select>
+                </div>
+              </div>
+
+              <details class="pro-accordion">
+                <summary>⚙ Профи-настройки (MoE-офлоад, Speculative Decoding, NVMe mmap, RPC, -ot)</summary>
+                <div class="form-grid">
+                  <div class="field">
+                    <label>Слоёв на GPU (-ngl) и автоподгон (--fit)</label>
+                    <div class="row">
+                      <input id="big-ngl" type="number" class="input-ctrl font-code" value="99" min="0" max="200" oninput="BigUI.updateCommandPreview()" />
+                      <select id="big-fit" class="select-ctrl font-code" onchange="BigUI.updateCommandPreview()">
+                        <option value="on" selected>--fit on</option>
+                        <option value="off">--fit off</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label>MoE-офлоад экспертов в RAM</label>
+                    <div class="row">
+                      <label class="row" style="font-size:12px; cursor:pointer; white-space:nowrap;"><input id="big-cpu-moe" type="checkbox" onchange="BigUI.updateCommandPreview()" /> --cpu-moe</label>
+                      <input id="big-n-cpu-moe" type="number" class="input-ctrl font-code" value="0" min="0" max="100" title="0 = все эксперты в RAM, >0 = первые N слоёв" oninput="BigUI.updateCommandPreview()" />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label>Flash Attention и KV-кэш раздельно (K / V)</label>
+                    <div class="row">
+                      <select id="big-fa" class="select-ctrl font-code" onchange="BigUI.updateCommandPreview()">
+                        <option value="on" selected>FA: on</option>
+                        <option value="auto">FA: auto</option>
+                        <option value="off">FA: off</option>
+                      </select>
+                      <select id="big-kv-k" class="select-ctrl font-code" onchange="BigUI.updateCommandPreview()">
+                        <option value="q8_0" selected>K: q8_0</option>
+                        <option value="q4_0">K: q4_0</option>
+                        <option value="f16">K: f16</option>
+                      </select>
+                      <select id="big-kv-v" class="select-ctrl font-code" onchange="BigUI.updateCommandPreview()">
+                        <option value="q8_0" selected>V: q8_0</option>
+                        <option value="q4_0">V: q4_0</option>
+                        <option value="f16">V: f16</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label>Режим чтения с SSD (--load-mode) и потоки CPU</label>
+                    <div class="row">
+                      <select id="big-load-mode" class="select-ctrl font-code" onchange="BigUI.updateCommandPreview()">
+                        <option value="auto" selected>auto</option>
+                        <option value="mmap">mmap (SSD)</option>
+                        <option value="dio">DirectIO (NVMe)</option>
+                        <option value="mmap+mlock">mmap+mlock</option>
+                        <option value="none">none</option>
+                      </select>
+                      <input id="big-threads" type="number" class="input-ctrl font-code" value="0" min="0" max="64" title="Потоки CPU (0 = авто)" oninput="BigUI.updateCommandPreview()" />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label>Speculative Decoding</label>
+                    <select id="big-spec-type" class="select-ctrl font-code" onchange="BigUI.updateCommandPreview()">
+                      <option value="none">Выключено</option>
+                      <option value="ngram-simple">ngram-simple (без 2-й модели)</option>
+                      <option value="draft-simple">draft-simple (с драфт-GGUF)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Токенов вперёд (--spec-draft-n-max)</label>
+                    <input id="big-spec-n" type="number" class="input-ctrl font-code" value="5" min="1" max="16" oninput="BigUI.updateCommandPreview()" />
+                  </div>
+                  <div class="field full">
+                    <label>Драфт-модель GGUF (для draft-simple)</label>
+                    <select id="big-draft-select" class="select-ctrl font-code" onchange="BigUI.updateCommandPreview()"></select>
+                  </div>
+                  <div class="field">
+                    <label>Правило распределения тензоров (-ot)</label>
+                    <input id="big-ot" class="input-ctrl font-code" placeholder=".ffn_.*_exps.=CPU" oninput="BigUI.updateCommandPreview()" />
+                  </div>
+                  <div class="field">
+                    <label>RPC-узлы кластера (IP:port через запятую)</label>
+                    <input id="big-rpc-nodes" class="input-ctrl font-code" placeholder="192.168.1.20:50052" oninput="BigUI.updateCommandPreview()" />
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <div class="surface big-right-pane">
+              <div class="row-between wrap">
+                <div class="big-subtabs">
+                  <button id="big-rtab-test" class="big-subtab active" onclick="BigUI.switchRightTab('test')">⚡ Быстрый тест</button>
+                  <button id="big-rtab-bake" class="big-subtab" onclick="BigUI.switchRightTab('bake')">💾 Вшить и сохранить</button>
+                  <button id="big-rtab-logs" class="big-subtab" onclick="BigUI.switchRightTab('logs')">📜 Лог движка</button>
+                  <button id="big-rtab-cmd" class="big-subtab" onclick="BigUI.switchRightTab('cmd')">⌨ CLI</button>
+                </div>
+                <span id="big-test-metrics" class="chip font-code hidden">— ток/с</span>
+              </div>
+
+              <div id="big-rpanel-test" class="big-tab-panel active">
+                <div class="big-info-strip">
+                  Проверьте скорость и качество ответа запущенной модели здесь. Если всё ок — нажмите <b>«💾 Вшить в модель»</b> или <b>«⚛ Открыть в чате»</b> сверху.
+                </div>
+                <div class="row">
+                  <input id="big-test-prompt" class="input-ctrl" style="flex:1;" value="Напиши быструю сортировку на Python в 10 строках." />
+                  <button id="big-test-btn" class="btn btn-primary" onclick="BigUI.runQuickTestChat()">Тест ⚡</button>
+                </div>
+                <label class="row" style="font-size:12px; cursor:pointer; color:var(--text-secondary);">
+                  <input id="big-test-fast" type="checkbox" checked /> Быстрый ответ (отключить долгое скрытое размышление thinking)
+                </label>
+                <pre id="big-test-output" class="code-viewer" style="white-space:pre-wrap; font-family:inherit; flex:1; min-height:260px;">1. Выберите модель и режим слева.
+2. Нажмите «🚀 Запустить модель» в верхней панели.
+3. Когда статус станет зелёным — нажмите «Тест ⚡» для замера скорости.</pre>
+              </div>
+
+              <div id="big-rpanel-bake" class="big-tab-panel scroll-y">
+                <div class="big-info-strip">
+                  Зафиксируйте текущую конфигурацию слева (ускоритель, контекст, KV-кэш, MoE, Speculative, RPC) в постоянную именную модель.
+                </div>
+                <div class="field">
+                  <label>Вшиваемые параметры текущей сборки</label>
+                  <div id="big-bake-summary-chips" class="bake-chip-row font-code"></div>
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label>Имя сохранённой модели</label>
+                    <input id="big-bake-name" class="input-ctrl font-code" placeholder="qwen3-8b-16k-vk" />
+                  </div>
+                  <div class="field">
+                    <label>Температура (по умолчанию)</label>
+                    <input id="big-bake-temp" type="number" step="0.05" min="0" max="2" value="0.4" class="input-ctrl font-code" />
+                  </div>
+                  <div class="field full">
+                    <label>Краткая заметка (опционально)</label>
+                    <input id="big-bake-notes" class="input-ctrl" placeholder="Напр.: Быстрый кодер для 8 ГБ GPU с контекстом 16K" />
+                  </div>
+                  <div class="field full">
+                    <label>Вшить системный промпт / роль (опционально)</label>
+                    <textarea id="big-bake-system" rows="2" class="textarea-ctrl" placeholder="Оставьте пустым, чтобы использовать стандартный промпт HELIOS..."></textarea>
+                  </div>
+                </div>
+
+                <div class="bake-check-box">
+                  <label class="bake-check-row">
+                    <input id="big-bake-opt-profile" type="checkbox" checked />
+                    <span><b>Сохранить сборку в HELIOS</b> — вшивает ВСЕ 7 методов разгона и добавляет модель в верхний список <b>Big Engine</b> с автозапуском (0 ГБ лишнего места)</span>
+                  </label>
+                  <label class="bake-check-row">
+                    <input id="big-bake-opt-ollama" type="checkbox" checked />
+                    <span><b>Вшить в Ollama (Modelfile)</b> — создаёт новую постоянную модель в Ollama (доступна в меню <b>Ollama</b>, Арене и консоли)</span>
+                  </label>
+                  <label class="bake-check-row">
+                    <input id="big-bake-opt-bundle" type="checkbox" checked />
+                    <span><b>Создать автономный пакет (.bat + Modelfile + JSON)</b> — папка в <code>data/saved_models/</code> для запуска модели в 1 клик без HELIOS</span>
+                  </label>
+                </div>
+
+                <button id="big-bake-submit-btn" class="btn btn-primary" onclick="BigUI.bakeCurrentModel()">💾 Вшить конфигурацию и сохранить модель</button>
+
+                <div id="big-bake-result" class="card hidden" style="border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.08);">
+                  <div class="row-between wrap">
+                    <strong id="big-bake-res-title" style="font-size:13px; color:#34D399;">Модель сохранена</strong>
+                    <div id="big-bake-res-actions" class="row wrap"></div>
+                  </div>
+                  <div id="big-bake-res-details" class="muted" style="font-size:12px; line-height:1.45;"></div>
+                  <pre id="big-bake-res-mf" class="code-viewer font-code" style="min-height:70px; max-height:130px; white-space:pre-wrap;"></pre>
+                </div>
+              </div>
+
+              <div id="big-rpanel-logs" class="big-tab-panel">
+                <div class="muted" style="font-size:12px;">Живой вывод процесса llama-server (загрузка слоёв на GPU, использование VRAM, скорость генерации):</div>
+                <pre id="big-server-logs" class="code-viewer font-code" style="flex:1; min-height:320px;">Лог запуска llama-server появится здесь...</pre>
+              </div>
+
+              <div id="big-rpanel-cmd" class="big-tab-panel">
+                <div class="row-between">
+                  <span class="muted" style="font-size:12px;">Итоговая команда запуска llama-server со всеми выбранными методами оптимизации:</span>
+                  <button class="btn btn-sm" onclick="BigUI.copyCommand()">📋 Копировать</button>
+                </div>
+                <pre id="big-cmd-preview" class="code-viewer font-code" style="white-space:pre-wrap; flex:1; min-height:260px;"></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-big-quant" class="page-view scroll-y">
+          <div class="big-info-strip">
+            <b>Когда нужно сжатие (квантизация):</b> если модель весит 8–20 ГБ и не влезает в вашу видеокарту целиком, сожмите её в <b>IQ4_XS</b> (почти без потери качества) или <b>IQ3_XXS / IQ2_XXS</b> (сильное сжатие для 14B–32B моделей).
+          </div>
+          <div class="split-2" style="flex:1;">
+            <div class="surface" style="padding:16px; display:flex; flex-direction:column; gap:12px; overflow-y:auto;">
+              <div class="section-heading"><span class="step-num">1</span><span>Исходная модель и уровень сжатия</span></div>
+              <div class="form-grid">
+                <div class="field full">
+                  <label>Локальная модель для сжатия</label>
+                  <select id="qnt-input-select" class="select-ctrl" onchange="document.getElementById('qnt-input-path').value=this.value"></select>
+                </div>
+                <div class="field full">
+                  <label>Уровень сжатия (K-Quants / I-Quants)</label>
+                  <select id="qnt-type" class="select-ctrl"></select>
+                </div>
+                <div class="field full">
+                  <label>Имя нового файла (необязательно — подставится автоматически)</label>
+                  <input id="qnt-out-name" class="input-ctrl font-code" placeholder="model_iq4_xs.gguf" />
+                </div>
+              </div>
+
+              <details class="pro-accordion">
+                <summary>⚙ Точный битрейт, размер, imatrix и путь вручную (Профи)</summary>
+                <div class="form-grid">
+                  <div class="field full">
+                    <label>Путь к исходному файлу GGUF / блобу</label>
+                    <input id="qnt-input-path" class="input-ctrl font-code" />
+                  </div>
+                  <div class="field">
+                    <label>Точный битрейт (--target-bpw)</label>
+                    <input id="qnt-bpw" class="input-ctrl font-code" placeholder="напр. 3.5" />
+                  </div>
+                  <div class="field">
+                    <label>Целевой размер (--target-size)</label>
+                    <input id="qnt-size" class="input-ctrl font-code" placeholder="напр. 4.5G" />
+                  </div>
+                  <div class="field full">
+                    <label>Файл матрицы важности (--imatrix, для IQ2/IQ3)</label>
+                    <input id="qnt-imatrix" class="input-ctrl font-code" placeholder="C:\path\to\imatrix.dat" />
+                  </div>
+                  <div class="field full">
+                    <div class="row wrap">
+                      <label class="row" style="font-size:12px; cursor:pointer;"><input id="qnt-requant" type="checkbox" checked /> Разрешить переквантизацию (--allow-requantize)</label>
+                      <label class="row" style="font-size:12px; cursor:pointer;"><input id="qnt-leave-out" type="checkbox" checked /> Сохранить output-тензор (--leave-output-tensor)</label>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <div class="row">
+                <button id="qnt-start-btn" class="btn btn-primary" style="flex:1;" onclick="BigUI.startQuantize()">🗜 Начать сжатие GGUF</button>
+                <button id="qnt-stop-btn" class="btn btn-danger hidden" style="flex:1;" onclick="BigUI.stopQuantize()">■ Остановить</button>
+              </div>
+
+              <div class="card" style="border-color:rgba(56,189,248,0.35);">
+                <div class="row-between wrap">
+                  <strong style="font-size:12.5px;">🧠 Авто-генератор imatrix (для IQ4 / IQ3 / IQ2)</strong>
+                  <span id="imx-bin-badge" class="fit-pill font-code">проверка...</span>
+                </div>
+                <div class="muted" style="font-size:11.5px; line-height:1.35;">Матрица важности измеряет значимость каждого веса на калибровочном корпусе — после сбора файл автоматически подставится в <code>--imatrix</code>.</div>
+                <div class="form-grid">
+                  <div class="field full">
+                    <label>Калибровочный корпус (или датасет из Студии)</label>
+                    <select id="imx-corpus" class="select-ctrl" onchange="ImatrixUI.onCorpusChange()"></select>
+                  </div>
+                  <div class="field">
+                    <label>Чанков (--chunks)</label>
+                    <select id="imx-chunks" class="select-ctrl font-code">
+                      <option value="10">10 — быстро (~1 мин)</option>
+                      <option value="20" selected>20 — баланс (рекомендуется)</option>
+                      <option value="50">50 — высокая точность</option>
+                      <option value="100">100 — максимум</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Слоёв на GPU (-ngl)</label>
+                    <input id="imx-ngl" type="number" min="0" max="200" value="99" class="input-ctrl font-code" />
+                  </div>
+                  <div id="imx-custom-wrap" class="field full hidden">
+                    <label>Свой калибровочный текст</label>
+                    <textarea id="imx-custom-text" rows="2" class="textarea-ctrl" placeholder="Вставьте репрезентативный текст/код вашей задачи..."></textarea>
+                  </div>
+                </div>
+                <div class="row wrap">
+                  <button id="imx-dl-btn" class="btn btn-primary btn-sm hidden" onclick="ImatrixUI.downloadTool()">⬇ Скачать официальный llama-imatrix</button>
+                  <button id="imx-run-btn" class="btn btn-primary btn-sm hidden" onclick="ImatrixUI.startGeneration()">🧠 Собрать imatrix.dat</button>
+                  <button id="imx-stop-btn" class="btn btn-danger btn-sm hidden" onclick="ImatrixUI.stop()">■ Стоп</button>
+                </div>
+                <div class="progress-track"><div id="imx-bar" class="progress-fill" style="width:0%"></div></div>
+                <div id="imx-status" class="muted font-code" style="font-size:11px;">Ожидание</div>
+                <pre id="imx-log" class="code-viewer font-code" style="min-height:64px; max-height:110px; white-space:pre-wrap;"></pre>
+                <div id="imx-files-list" style="display:flex; flex-direction:column; gap:4px;"></div>
+              </div>
+            </div>
+
+            <div class="surface" style="padding:16px; display:flex; flex-direction:column; gap:12px;">
+              <div class="row-between">
+                <span class="section-heading">Прогресс сжатия</span>
+                <button id="qnt-launch-btn" class="btn btn-sm btn-success hidden" onclick="BigUI.useQuantizedInLauncher()">🚀 Открыть в запуске</button>
+              </div>
+              <div id="qnt-status-text" class="font-code" style="font-size:12px;">Ожидание</div>
+              <div class="progress-track"><div id="qnt-progress-bar" class="progress-fill" style="width:0%"></div></div>
+              <pre id="qnt-log-box" class="code-viewer font-code" style="white-space:pre-wrap;">Готовый файл сохранится в data/gguf и сразу появится в списке моделей для запуска.</pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-big-cluster" class="page-view scroll-y">
+          <div class="big-info-strip">
+            <b>Для сверхтяжёлых моделей (30B–70B+):</b> используйте <b>RPC-кластер</b>, чтобы объединить память 2–3 компьютеров в одной Wi-Fi/LAN сети, или <b>Послойный Disk-Offload</b> для запуска Hugging Face моделей на одном слабом ПК со сбросом слоёв на NVMe SSD.
+          </div>
+          <div class="split-2" style="flex:1;">
+            <div class="surface" style="padding:16px; display:flex; flex-direction:column; gap:12px;">
+              <div class="row-between">
+                <div class="section-heading"><span class="step-num">1</span><span>Домашний кластер из нескольких ПК (RPC)</span></div>
+                <span class="preset-badge">2+ ПК В СЕТИ</span>
+              </div>
+              <div class="muted" style="font-size:12px;">Каждый дополнительный компьютер или ноутбук в вашей локальной сети отдаёт свою видеокарту и ОЗУ главному движку.</div>
+              <div class="field">
+                <label>Шаг А — выполните на втором ПК в локальной сети</label>
+                <pre class="code-viewer font-code" style="min-height:44px; max-height:56px;">rpc-server -H 0.0.0.0 -p 50052</pre>
+              </div>
+              <div class="field">
+                <label>Шаг Б — введите IP:порт удалённых ПК (по одному на строку)</label>
+                <textarea id="rpc-nodes-input" rows="3" class="textarea-ctrl font-code" placeholder="192.168.1.20:50052&#10;192.168.1.25:50052"></textarea>
+              </div>
+              <div class="row">
+                <button class="btn" onclick="BigUI.checkRpcNodes()">📡 Проверить связь</button>
+                <button class="btn btn-primary" onclick="BigUI.pushRpcToLauncher()">🚀 Передать в запуск</button>
+              </div>
+              <div id="rpc-check-results" style="display:flex; flex-direction:column; gap:7px;"></div>
+            </div>
+
+            <div class="surface" style="padding:16px; display:flex; flex-direction:column; gap:12px;">
+              <div class="row-between">
+                <div class="section-heading"><span class="step-num">2</span><span>Послойный NVMe Disk-Offload (Accelerate)</span></div>
+                <span class="preset-badge">1 ПК · SSD СТРИМИНГ</span>
+              </div>
+              <div class="muted" style="font-size:12px;">Загружает модель Hugging Face с жёстким потолком VRAM и ОЗУ — не поместившиеся слои автоматически выгружаются на NVMe SSD и подкачиваются по очереди.</div>
+              <div class="form-grid">
+                <div class="field full">
+                  <label>Модель Hugging Face (или из вашего кэша HF)</label>
+                  <input id="off-model-id" class="input-ctrl font-code" value="Qwen/Qwen2.5-7B-Instruct" />
+                </div>
+                <div class="field">
+                  <label>Лимит видеопамяти VRAM (ГБ)</label>
+                  <input id="off-vram" type="number" step="0.5" class="input-ctrl font-code" value="4" min="0" max="48" />
+                </div>
+                <div class="field">
+                  <label>Лимит оперативной памяти RAM (ГБ)</label>
+                  <input id="off-ram" type="number" step="1" class="input-ctrl font-code" value="12" min="2" max="128" />
+                </div>
+                <div class="field full">
+                  <label class="row" style="font-size:12px; cursor:pointer;"><input id="off-4bit" type="checkbox" checked /> Сжатие весов (8-bit BitsAndBytes + CPU/Disk offload с авто-фолбэком в FP16)</label>
+                </div>
+                <div class="field full">
+                  <label>Тестовый запрос</label>
+                  <textarea id="off-prompt" rows="2" class="textarea-ctrl">Объясни в 3 предложениях, как работает послойный offload весов LLM с NVMe SSD.</textarea>
+                </div>
+              </div>
+              <div class="row-between">
+                <button id="off-run-btn" class="btn btn-primary" onclick="BigUI.runDiskOffload()">💾 Запустить с Disk-Offload</button>
+                <span id="off-status-text" class="muted font-code" style="font-size:11.5px;">Ожидание</span>
+              </div>
+              <pre id="off-output-box" class="code-viewer" style="white-space:pre-wrap; font-family:inherit; min-height:110px;">Результат послойного стриминга появится здесь...</pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-media-hub" class="page-view scroll-y">
+          <div class="surface big-hero">
+            <div style="display:flex; flex-direction:column; gap:8px; min-width:0; flex:1;">
+              <div class="row-between wrap">
+                <div class="row wrap" style="gap:8px;">
+                  <strong style="font-size:14.5px;">🎨 Бесплатная Медиа-студия ИИ</strong>
+                  <span class="preset-badge font-code">100% FREE / OPEN-SOURCE</span>
+                </div>
+                <div class="row wrap">
+                  <button class="btn btn-sm" onclick="MediaUI.refresh(true)">↻ Проверить сервисы</button>
+                  <button class="btn btn-sm" onclick="App.navigate('docker')">🐳 Развернуть в Docker</button>
+                </div>
+              </div>
+              <div id="media-status-strip" class="media-status-strip"></div>
+            </div>
+          </div>
+
+          <div class="split-2" style="flex:1; min-height:520px;">
+            <div class="surface opt-setup-pane">
+              <div class="big-subtabs" style="flex-wrap:wrap;">
+                <button id="media-tab-voice" class="big-subtab active" onclick="MediaUI.switchTab('voice')">🎙 Озвучка</button>
+                <button id="media-tab-music" class="big-subtab" onclick="MediaUI.switchTab('music')">🎵 Музыка / SFX</button>
+                <button id="media-tab-image" class="big-subtab" onclick="MediaUI.switchTab('image')">🖼 Изображения</button>
+                <button id="media-tab-video" class="big-subtab" onclick="MediaUI.switchTab('video')">🎬 Видео</button>
+                <button id="media-tab-config" class="big-subtab" onclick="MediaUI.switchTab('config')">⚙ Серверы</button>
+              </div>
+
+              <div id="media-pane-voice" class="big-tab-panel active">
+                <div class="big-info-strip">
+                  В режиме <b>Авто</b> работает <b>сразу без установки</b>: если запущен <b>VoiceStudio (:3900)</b> или <b>Kokoro (:8880)</b> — используется он; иначе автоматически включается бесплатная онлайн-озвучка RU/EN или офлайн-голос ОС.
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label>Движок озвучки</label>
+                    <select id="mv-engine" class="select-ctrl" onchange="MediaUI.loadVoices(false)">
+                      <option value="auto" selected>Авто (VoiceStudio → Онлайн TTS → Офлайн ОС)</option>
+                      <option value="voicestudio">VoiceStudio (OmniVoice :3900)</option>
+                      <option value="kokoro_tts">Kokoro / Piper / OpenAI-TTS (:8880)</option>
+                      <option value="free_tts">Онлайн-озвучка TTS (бесплатно, RU/EN)</option>
+                      <option value="system_tts">Голос ОС (100% офлайн SAPI)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Голос</label>
+                    <div class="row">
+                      <select id="mv-voice" class="select-ctrl font-code" style="flex:1;">
+                        <option value="auto">Авто (RU / EN по тексту)</option>
+                      </select>
+                      <button class="btn btn-sm" onclick="MediaUI.loadVoices(true)" title="Обновить голоса с сервера">↻</button>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label>Модель TTS</label>
+                    <select id="mv-model" class="select-ctrl font-code">
+                      <option value="tts-1">tts-1</option>
+                      <option value="kokoro">kokoro</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Формат и скорость речи</label>
+                    <div class="row">
+                      <select id="mv-format" class="select-ctrl font-code">
+                        <option value="wav" selected>WAV</option>
+                        <option value="mp3">MP3</option>
+                        <option value="opus">OPUS</option>
+                        <option value="flac">FLAC</option>
+                      </select>
+                      <input id="mv-speed" type="number" step="0.1" min="0.5" max="2.0" value="1.0" class="input-ctrl font-code" style="width:78px;" />
+                    </div>
+                  </div>
+                  <div class="field full">
+                    <label>Текст для озвучки</label>
+                    <textarea id="mv-text" rows="5" class="textarea-ctrl" placeholder="Введите текст на русском или английском — работает сразу без настройки..."></textarea>
+                  </div>
+                </div>
+                <button id="mv-run-btn" class="btn btn-primary" onclick="MediaUI.generateVoice()">🎙 Озвучить текст</button>
+              </div>
+
+              <div id="media-pane-music" class="big-tab-panel">
+                <div class="big-info-strip">
+                  В режиме <b>Авто</b> работает <b>сразу без установки</b>: если запущен <b>ACE-Step / MusicGen (:7865)</b> — используется нейросеть; иначе включается встроенный стерео-синтезатор музыки (synthwave, lofi, ambient, piano, 8-bit, techno) и SFX (дождь, лазер, взрыв).
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label>Музыкальный движок</label>
+                    <select id="mm-engine" class="select-ctrl">
+                      <option value="auto" selected>Авто (ACE-Step / MusicGen → Встроенный синтезатор)</option>
+                      <option value="helios_synth">Встроенный синтезатор музыки и SFX (100% офлайн)</option>
+                      <option value="music_server">ACE-Step / AudioCraft / MusicGen (:7865)</option>
+                      <option value="comfyui">ComfyUI Audio Workflow (:8188)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Длительность (секунд)</label>
+                    <input id="mm-duration" type="number" min="3" max="120" value="15" class="input-ctrl font-code" />
+                  </div>
+                  <div class="field full">
+                    <label>Описание стиля музыки или SFX (жанр, темп, настроение, инструменты)</label>
+                    <textarea id="mm-prompt" rows="3" class="textarea-ctrl" placeholder="cyberpunk synthwave, 120 bpm, deep bass, atmospheric pads, neon night"></textarea>
+                  </div>
+                  <div class="field full">
+                    <label>Текст песни (опционально, для ACE-Step / DiffRhythm)</label>
+                    <textarea id="mm-lyrics" rows="2" class="textarea-ctrl" placeholder="[verse] ..."></textarea>
+                  </div>
+                </div>
+                <details class="pro-accordion">
+                  <summary>⚙ API-граф ComfyUI JSON (только для режима ComfyUI, метки {{PROMPT}}, {{DURATION}}, {{SEED}})</summary>
+                  <textarea id="mm-workflow" rows="4" class="textarea-ctrl font-code" placeholder='{"1": ...}'></textarea>
+                </details>
+                <button id="mm-run-btn" class="btn btn-primary" onclick="MediaUI.generateMusic()">🎵 Сгенерировать музыку / звук</button>
+              </div>
+
+              <div id="media-pane-image" class="big-tab-panel">
+                <div class="big-info-strip">
+                  <b>Pollinations.ai (FLUX)</b> работает бесплатно прямо сейчас без установки и API-ключей. Для локальной генерации запустите <b>ComfyUI (:8188)</b>, <b>SD WebUI Forge (:7860 --api)</b> или <b>Fooocus (:8888)</b>.
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label>Движок изображений</label>
+                    <select id="mi-engine" class="select-ctrl">
+                      <option value="auto" selected>Авто (локальный → Pollinations FLUX)</option>
+                      <option value="pollinations">Pollinations.ai FLUX (бесплатно, сразу)</option>
+                      <option value="comfyui">ComfyUI (:8188)</option>
+                      <option value="sd_webui">SD WebUI Forge / A1111 (:7860)</option>
+                      <option value="fooocus">Fooocus API (:8888)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Размер (Ш × В)</label>
+                    <select id="mi-size" class="select-ctrl font-code">
+                      <option value="768x768" selected>768 × 768 (Квадрат)</option>
+                      <option value="1024x1024">1024 × 1024 (HD Квадрат)</option>
+                      <option value="1024x576">1024 × 576 (16:9 Широкий)</option>
+                      <option value="576x1024">576 × 1024 (9:16 Портрет)</option>
+                      <option value="512x512">512 × 512 (Быстро)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Шагов (локальные движки)</label>
+                    <input id="mi-steps" type="number" min="4" max="50" value="20" class="input-ctrl font-code" />
+                  </div>
+                  <div class="field">
+                    <label>Модель / чекпоинт (опционально)</label>
+                    <input id="mi-model" class="input-ctrl font-code" placeholder="flux / turbo / имя .safetensors" />
+                  </div>
+                  <div class="field full">
+                    <label>Описание изображения (Prompt)</label>
+                    <textarea id="mi-prompt" rows="3" class="textarea-ctrl" placeholder="futuristic glowing atomic AI laboratory, volumetric cyan light, ultra detailed, cinematic"></textarea>
+                  </div>
+                  <div class="field full">
+                    <label>Исключить (Negative Prompt)</label>
+                    <input id="mi-neg" class="input-ctrl" value="blurry, low quality, deformed, watermark" />
+                  </div>
+                </div>
+                <button id="mi-run-btn" class="btn btn-primary" onclick="MediaUI.generateImage()">🖼 Сгенерировать изображение</button>
+              </div>
+
+              <div id="media-pane-video" class="big-tab-panel">
+                <div class="big-info-strip">
+                  Локальная генерация видео на бесплатных открытых моделях <b>Wan 2.1/2.2, LTX-Video, CogVideoX, FramePack</b> через <b>ComfyUI (:8188)</b> или <b>Wan2GP (:7862)</b>.
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label>Видео-движок</label>
+                    <select id="mvid-engine" class="select-ctrl">
+                      <option value="comfyui" selected>ComfyUI Video Workflow (:8188)</option>
+                      <option value="video_server">Wan2GP / LTX-Video / FramePack (:7862)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Разрешение и кадры</label>
+                    <div class="row">
+                      <select id="mvid-size" class="select-ctrl font-code" style="flex:1;">
+                        <option value="512x512" selected>512 × 512</option>
+                        <option value="832x480">832 × 480 (16:9)</option>
+                        <option value="480x832">480 × 832 (9:16)</option>
+                      </select>
+                      <input id="mvid-frames" type="number" min="9" max="161" value="33" class="input-ctrl font-code" style="width:74px;" title="Количество кадров" />
+                    </div>
+                  </div>
+                  <div class="field full">
+                    <label>Описание сцены и движения камеры</label>
+                    <textarea id="mvid-prompt" rows="3" class="textarea-ctrl" placeholder="slow cinematic drone shot over neon cyberpunk city in rain, reflections on wet asphalt"></textarea>
+                  </div>
+                  <div class="field full">
+                    <label>Negative Prompt</label>
+                    <input id="mvid-neg" class="input-ctrl" value="blurry, flickering, distorted, low quality" />
+                  </div>
+                  <div class="field full">
+                    <label>API-граф ComfyUI JSON (метки: {{PROMPT}}, {{NEGATIVE}}, {{WIDTH}}, {{HEIGHT}}, {{FRAMES}}, {{SEED}})</label>
+                    <textarea id="mvid-workflow" rows="4" class="textarea-ctrl font-code" placeholder="Вставьте экспортированный API-JSON из ComfyUI для Wan 2.1 / LTX-Video..."></textarea>
+                  </div>
+                </div>
+                <button id="mvid-run-btn" class="btn btn-primary" onclick="MediaUI.generateVideo()">🎬 Сгенерировать видео</button>
+              </div>
+
+              <div id="media-pane-config" class="big-tab-panel">
+                <div id="media-config-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+                <button class="btn btn-primary" onclick="MediaUI.saveConfig()">💾 Сохранить адреса сервисов</button>
+              </div>
+
+              <div id="media-gen-status" class="muted font-code" style="font-size:11.5px;">Готов к генерации. Инструменты также доступны ИИ-агенту в чате (см. «Права доступа к ПК»).</div>
+            </div>
+
+            <div class="surface big-right-pane">
+              <div class="row-between wrap">
+                <span class="section-heading">Галерея (<span id="media-gallery-count">0</span>)</span>
+                <div class="row wrap" style="gap:6px;">
+                  <div class="big-subtabs">
+                    <button id="media-gf-all" class="big-subtab active" onclick="MediaUI.setGalleryFilter('all')">Все</button>
+                    <button id="media-gf-audio" class="big-subtab" onclick="MediaUI.setGalleryFilter('audio')">🔊 Аудио</button>
+                    <button id="media-gf-image" class="big-subtab" onclick="MediaUI.setGalleryFilter('image')">🖼 Фото</button>
+                    <button id="media-gf-video" class="big-subtab" onclick="MediaUI.setGalleryFilter('video')">🎬 Видео</button>
+                  </div>
+                  <button class="btn btn-sm" onclick="MediaUI.openFolder()">📂 Папка</button>
+                </div>
+              </div>
+              <div id="media-gallery-list" class="scroll-y" style="display:flex; flex-direction:column; gap:10px; flex:1; min-height:0;"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-docker" class="page-view scroll-y">
+          <div class="surface big-hero">
+            <div class="big-hero-left">
+              <span id="dk-status-lamp" class="big-status-lamp"></span>
+              <div style="min-width:0;">
+                <div class="row wrap" style="gap:8px;">
+                  <strong id="dk-hero-title" style="font-size:14.5px;">Проверка Docker...</strong>
+                  <span id="dk-status-badge" class="chip font-code">...</span>
+                </div>
+                <div id="dk-hero-sub" class="muted" style="font-size:12px;">Управление локальными контейнерами и развёртывание бесплатных ИИ-стеков в 1 клик.</div>
+              </div>
+            </div>
+            <div class="row wrap">
+              <button class="btn btn-primary" onclick="DockerUI.refresh(true)">↻ Обновить</button>
+              <button class="btn" onclick="App.navigate('media-hub')">🎨 Медиа-студия</button>
+            </div>
+          </div>
+
+          <div id="dk-install-hint" class="big-info-strip hidden">
+            <div class="row-between wrap">
+              <span><b>Docker не запущен или не установлен:</b> установите бесплатный <b>Docker Desktop</b> командой <code>winget install Docker.DockerDesktop</code> (или с <code>docker.com</code>). Все команды шаблонов ниже можно скопировать уже сейчас.</span>
+              <button class="btn btn-sm" onclick="DockerUI.copyInstallCmd()">📋 Копировать winget</button>
+            </div>
+          </div>
+
+          <div class="split-2" style="flex:1; min-height:520px;">
+            <div class="surface opt-setup-pane">
+              <div class="big-subtabs" style="flex-wrap:wrap;">
+                <button id="dk-ltab-templates" class="big-subtab active" onclick="DockerUI.switchLeftTab('templates')">🚀 Бесплатный ИИ-стек</button>
+                <button id="dk-ltab-containers" class="big-subtab" onclick="DockerUI.switchLeftTab('containers')">📦 Контейнеры (<span id="dk-cnt-count">0</span>)</button>
+                <button id="dk-ltab-images" class="big-subtab" onclick="DockerUI.switchLeftTab('images')">💿 Образы и запуск (<span id="dk-img-count">0</span>)</button>
+              </div>
+
+              <div id="dk-lpane-templates" class="big-tab-panel active">
+                <div class="muted" style="font-size:12px;">Готовые бесплатные open-source контейнеры (VoiceStudio, Kokoro TTS, ComfyUI, MusicGen, Ollama, Open WebUI, Qdrant).</div>
+                <div id="dk-templates-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+              </div>
+
+              <div id="dk-lpane-containers" class="big-tab-panel">
+                <div id="dk-containers-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+              </div>
+
+              <div id="dk-lpane-images" class="big-tab-panel">
+                <div class="field">
+                  <label>Скачать образ (docker pull)</label>
+                  <div class="row">
+                    <input id="dk-pull-input" class="input-ctrl font-code" style="flex:1;" placeholder="qdrant/qdrant:latest" />
+                    <button class="btn btn-primary" onclick="DockerUI.pullImage()">⬇ Pull</button>
+                  </div>
+                </div>
+                <div class="section-heading" style="margin-top:4px;">Локальные образы</div>
+                <div id="dk-images-list" class="card" style="max-height:150px; overflow-y:auto;"></div>
+                <div class="section-heading" style="margin-top:4px;">Запуск своего контейнера</div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label>Образ (Image)</label>
+                    <input id="dk-run-image" class="input-ctrl font-code" placeholder="nginx:alpine" />
+                  </div>
+                  <div class="field">
+                    <label>Имя контейнера</label>
+                    <input id="dk-run-name" class="input-ctrl font-code" placeholder="my-service" />
+                  </div>
+                  <div class="field">
+                    <label>Порты (через запятую)</label>
+                    <input id="dk-run-ports" class="input-ctrl font-code" placeholder="127.0.0.1:8080:80" />
+                  </div>
+                  <div class="field">
+                    <label>Тома (Volumes)</label>
+                    <input id="dk-run-vols" class="input-ctrl font-code" placeholder="data_vol:/data" />
+                  </div>
+                  <div class="field full">
+                    <label>Переменные окружения (KEY=VAL через запятую)</label>
+                    <input id="dk-run-env" class="input-ctrl font-code" placeholder="TZ=UTC" />
+                  </div>
+                </div>
+                <div class="row-between wrap">
+                  <label class="row" style="font-size:12px; cursor:pointer;"><input id="dk-run-gpu" type="checkbox" /> Проброс GPU (--gpus all)</label>
+                  <button class="btn btn-primary" onclick="DockerUI.runCustom()">▶ Запустить контейнер</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="surface big-right-pane">
+              <div class="row-between wrap">
+                <div class="big-subtabs">
+                  <button id="dk-rtab-job" class="big-subtab active" onclick="DockerUI.switchRightTab('job')">⚙ Операции Docker</button>
+                  <button id="dk-rtab-logs" class="big-subtab" onclick="DockerUI.switchRightTab('logs')">📜 Логи контейнера</button>
+                </div>
+                <button class="btn btn-sm" onclick="DockerUI.reloadSelectedLogs()">↻ Логи</button>
+              </div>
+
+              <div id="dk-rpane-job" class="big-tab-panel active">
+                <div id="dk-job-status" class="font-code" style="font-size:12px; color:var(--accent);">Ожидание</div>
+                <pre id="dk-job-log" class="code-viewer font-code" style="white-space:pre-wrap; flex:1; min-height:320px;">Здесь появится вывод команд docker pull / docker run...</pre>
+              </div>
+
+              <div id="dk-rpane-logs" class="big-tab-panel">
+                <div id="dk-logs-title" class="font-code muted" style="font-size:12px;">Выберите контейнер и нажмите «📜 Логи»</div>
+                <pre id="dk-logs-box" class="code-viewer font-code" style="white-space:pre-wrap; flex:1; min-height:320px;">Логи выбранного контейнера появятся здесь...</pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-settings-access" class="page-view scroll-y">
+          <div class="big-info-strip">
+            <b>Права доступа моделей к вашему ПК:</b> задайте общий уровень безопасности по умолчанию и индивидуальные права для каждой модели — от полностью изолированного режима <b>«Только чат»</b> до <b>«Полного доступа к ПК»</b> (файлы по любым путям, системная диагностика, команды терминала и запуск приложений).
+          </div>
+
+          <div class="split-2" style="flex:1; min-height:540px;">
+            <div class="surface opt-setup-pane">
+              <div class="row-between wrap">
+                <div class="section-heading"><span class="step-num">1</span><span>Область настройки</span></div>
+                <div class="big-subtabs">
+                  <button id="acc-scope-default" class="big-subtab active" onclick="AccessUI.setScope('default')">🌐 По умолчанию</button>
+                  <button id="acc-scope-model" class="big-subtab" onclick="AccessUI.setScope('model')">🤖 Конкретная модель</button>
+                </div>
+              </div>
+
+              <div id="acc-model-picker" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
+                <div class="form-grid">
+                  <div class="field">
+                    <label>Провайдер</label>
+                    <select id="acc-provider-select" class="select-ctrl font-code" onchange="AccessUI.populateModelSelect(); AccessUI.onModelSelectionChange();">
+                      <option value="ollama">Ollama</option>
+                      <option value="llama_engine">Big Engine</option>
+                      <option value="gemini">Gemini</option>
+                      <option value="openai">OpenAI</option>
+                      <option value="openrouter">OpenRouter</option>
+                      <option value="anthropic">Anthropic</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Модель</label>
+                    <select id="acc-model-select" class="select-ctrl font-code" onchange="AccessUI.onModelSelectionChange()"></select>
+                  </div>
+                </div>
+                <div class="row-between wrap">
+                  <span id="acc-model-rule-hint" class="muted" style="font-size:11.5px;"></span>
+                  <button class="btn btn-sm" onclick="AccessUI.useCurrentHeaderModel()">↑ Активная из шапки</button>
+                </div>
+              </div>
+
+              <div class="section-heading"><span class="step-num">2</span><span>Уровень доступа к компьютеру</span></div>
+              <div id="acc-presets-grid" class="access-preset-list"></div>
+
+              <div id="acc-full-pc-warning" class="big-error-strip hidden">
+                ⚠ Внимание: включены расширенные права доступа к ПК (запись вне папки проекта, запуск программ или снятие чёрного списка команд). Выдавайте их только проверенным моделям.
+              </div>
+
+              <div class="section-heading"><span class="step-num">3</span><span>Тонкая настройка разрешений</span></div>
+              <div class="access-cap-grid">
+                <div class="access-cap-group">
+                  <div class="access-cap-title">Файлы и диски</div>
+                  <label class="bake-check-row"><input id="cap-read-ws" type="checkbox" onchange="AccessUI.onCapToggle()" /><span>Чтение файлов проекта</span></label>
+                  <label class="bake-check-row"><input id="cap-write-ws" type="checkbox" onchange="AccessUI.onCapToggle()" /><span>Запись и правка в проекте</span></label>
+                  <label class="bake-check-row"><input id="cap-read-pc" type="checkbox" onchange="AccessUI.onCapToggle()" /><span>Чтение любых файлов на ПК</span></label>
+                  <label class="bake-check-row"><input id="cap-write-pc" type="checkbox" onchange="AccessUI.onCapToggle()" /><span>Запись и правка по всему ПК</span></label>
+                </div>
+
+                <div class="access-cap-group">
+                  <div class="access-cap-title">Терминал и программы</div>
+                  <label class="bake-check-row"><input id="cap-run-shell" type="checkbox" onchange="AccessUI.onCapToggle()" /><span>Запуск команд терминала</span></label>
+                  <label class="bake-check-row"><input id="cap-shell-confirm" type="checkbox" onchange="AccessUI.onCapToggle()" /><span>Подтверждать опасные команды</span></label>
+                  <label class="bake-check-row"><input id="cap-launch-apps" type="checkbox" onchange="AccessUI.onCapToggle()" /><span>Запуск программ и ссылок (launch_app)</span></label>
+                  <label class="bake-check-row"><input id="cap-shell-danger" type="checkbox" onchange="AccessUI.onCapToggle()" /><span>Снять чёрный список опасных команд</span></label>
+                </div>
+
+                <div class="access-cap-group" style="grid-column: 1 / -1;">
+                  <div class="access-cap-title">Интернет, MCP и агенты</div>
+                  <div class="row wrap" style="gap:14px;">
+                    <label class="bake-check-row"><input id="cap-web" type="checkbox" onchange="AccessUI.onCapToggle()" /><span>Веб-поиск</span></label>
+                    <label class="bake-check-row"><input id="cap-mcp" type="checkbox" onchange="AccessUI.onCapToggle()" /><span>MCP-серверы</span></label>
+                    <label class="bake-check-row"><input id="cap-subagents" type="checkbox" onchange="AccessUI.onCapToggle()" /><span>Субагенты</span></label>
+                    <label class="bake-check-row"><input id="cap-artifacts" type="checkbox" onchange="AccessUI.onCapToggle()" /><span>Артефакты</span></label>
+                    <label class="bake-check-row"><input id="cap-media" type="checkbox" onchange="AccessUI.onCapToggle()" /><span>Медиа-ИИ (голос, фото, музыка, видео)</span></label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row wrap">
+                <button class="btn btn-primary" onclick="AccessUI.savePolicy()">💾 Сохранить права доступа</button>
+                <button id="acc-reset-model-btn" class="btn btn-danger hidden" onclick="AccessUI.resetCurrentModelOverride()">↩ Сбросить модель к общим</button>
+              </div>
+            </div>
+
+            <div class="surface big-right-pane scroll-y">
+              <div class="row-between wrap">
+                <span class="section-heading">Активная карта прав моделей</span>
+                <button class="btn btn-sm" onclick="AccessUI.lockCloudModelsToChatOnly()" title="Запретить всем облачным моделям доступ к локальным файлам ПК">☁ Облачным → Только чат</button>
+              </div>
+
+              <div id="acc-default-summary" class="card"></div>
+
+              <div class="section-heading" style="margin-top:4px;">Индивидуальные правила для моделей</div>
+              <div id="acc-overrides-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-settings-api" class="page-view scroll-y">
+          <div class="split-2">
+            <div class="surface" style="padding:16px; display:flex; flex-direction:column; gap:12px;">
+              <span class="section-heading">Подключения к LLM-провайдерам</span>
+              <div class="muted" style="font-size:12px;">Локальный Ollama работает без ключей. Облачные провайдеры подключаются по API-ключу и сохраняются локально.</div>
+              <div class="form-grid">
+                <div class="field full">
+                  <label>Адрес локального Ollama</label>
+                  <input id="cfg-ollama-url" class="input-ctrl font-code" />
+                </div>
+                <div class="field full">
+                  <label>Google Gemini API Key</label>
+                  <input id="cfg-gemini-key" type="password" class="input-ctrl font-code" placeholder="AIza..." />
+                </div>
+                <div class="field">
+                  <label>OpenAI / Custom Base URL</label>
+                  <input id="cfg-openai-url" class="input-ctrl font-code" />
+                </div>
+                <div class="field">
+                  <label>OpenAI API Key</label>
+                  <input id="cfg-openai-key" type="password" class="input-ctrl font-code" placeholder="sk-..." />
+                </div>
+                <div class="field full">
+                  <label>OpenRouter API Key</label>
+                  <input id="cfg-openrouter-key" type="password" class="input-ctrl font-code" placeholder="sk-or-..." />
+                </div>
+                <div class="field full">
+                  <label>Anthropic Claude API Key</label>
+                  <input id="cfg-anthropic-key" type="password" class="input-ctrl font-code" placeholder="sk-ant-..." />
+                </div>
+              </div>
+            </div>
+
+            <div class="surface" style="padding:16px; display:flex; flex-direction:column; gap:12px;">
+              <span class="section-heading">Рабочая среда и поведение агента</span>
+              <div class="form-grid">
+                <div class="field full">
+                  <label>Рабочая папка проекта</label>
+                  <div class="row">
+                    <input id="cfg-workspace" class="input-ctrl font-code" style="flex:1;" />
+                    <button class="btn btn-sm" onclick="App.pickWorkspace()">Выбрать папку</button>
+                  </div>
+                </div>
+                <div class="field full">
+                  <label>Путь к Лаборатории локальных моделей</label>
+                  <input id="cfg-lab-dir" class="input-ctrl font-code" />
+                </div>
+                <div class="field">
+                  <label>Температура генерации</label>
+                  <input id="cfg-temp" type="number" step="0.1" min="0" max="1.5" class="input-ctrl font-code" />
+                </div>
+                <div class="field">
+                  <label>Лимит шагов / Окно контекста</label>
+                  <div class="row">
+                    <input id="cfg-steps" type="number" min="2" max="25" class="input-ctrl font-code" style="width:74px;" />
+                    <input id="cfg-ctx" type="number" step="1024" class="input-ctrl font-code" style="flex:1;" />
+                  </div>
+                </div>
+                <div class="field full">
+                  <label>Системная инструкция агента</label>
+                  <textarea id="cfg-sysprompt" rows="4" class="textarea-ctrl"></textarea>
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="App.saveSettings()">Сохранить настройки</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-settings-ext" class="page-view scroll-y">
+          <div class="grid-3">
+            <div class="surface" style="padding:14px; display:flex; flex-direction:column; gap:10px;">
+              <span class="section-heading">Правила агента (Rules)</span>
+              <div id="rules-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+              <div class="field">
+                <label>Добавить правило</label>
+                <input id="new-rule-name" class="input-ctrl" placeholder="Название правила" />
+                <textarea id="new-rule-content" rows="2" class="textarea-ctrl" placeholder="Инструкция для всех диалогов..."></textarea>
+                <button class="btn btn-sm btn-primary" onclick="App.addRule()">+ Сохранить правило</button>
+              </div>
+            </div>
+
+            <div class="surface" style="padding:14px; display:flex; flex-direction:column; gap:10px;">
+              <span class="section-heading">Навыки (Skills)</span>
+              <div id="skills-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+              <div class="field">
+                <label>Добавить навык</label>
+                <input id="new-skill-name" class="input-ctrl" placeholder="Имя навыка (напр. security-audit)" />
+                <input id="new-skill-desc" class="input-ctrl" placeholder="Краткое описание" />
+                <textarea id="new-skill-content" rows="2" class="textarea-ctrl" placeholder="Подробные шаги выполнения..."></textarea>
+                <button class="btn btn-sm btn-primary" onclick="App.addSkill()">+ Сохранить Skill</button>
+              </div>
+            </div>
+
+            <div class="surface" style="padding:14px; display:flex; flex-direction:column; gap:10px;">
+              <span class="section-heading">MCP-серверы (stdio)</span>
+              <div id="mcp-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+              <div class="field">
+                <label>Новый MCP-сервер</label>
+                <input id="mcp-name" class="input-ctrl font-code" placeholder="Имя (filesystem / github)" />
+                <input id="mcp-cmd" class="input-ctrl font-code" placeholder="Команда (npx / python)" />
+                <input id="mcp-args" class="input-ctrl font-code" placeholder="Аргументы через пробел" />
+                <button class="btn btn-sm btn-primary" onclick="App.addMcpServer()">+ Добавить сервер</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-settings-audit" class="page-view">
+          <div class="surface" style="flex:1; display:flex; flex-direction:column; min-height:0; overflow:hidden;">
+            <div class="panel-head">
+              <span class="panel-title">Журнал всех вызовов инструментов (audit.jsonl)</span>
+              <button class="btn btn-sm" onclick="App.loadAudit()">↻ Обновить</button>
+            </div>
+            <div id="audit-list" class="panel-body font-code" style="font-size:11.5px;"></div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/neural_engine.js"></script>
+  <script src="/static/lab_ui.js"></script>
+  <script src="/static/big_models_ui.js"></script>
+  <script src="/static/optimizer_ui.js"></script>
+  <script src="/static/access_ui.js"></script>
+  <script src="/static/integrations_ui.js"></script>
+  <script src="/static/lab_suite_ui.js"></script>
+  <script src="/static/unlearn_ui.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
